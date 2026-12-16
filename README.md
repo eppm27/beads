@@ -21,24 +21,24 @@ Choose a **tag diameter**, then select a bead to see its dimensions, paint colou
 
 ## Tiny beads for a 6 mm tag
 
-These 14 designs use rounded outlines and small painted details, such as strawberry seeds and donut icing.
+These 14 designs pair rounded outlines with sleepy eyes, rosy cheeks and small painted details. Use a fine paint pen for the engraved faces.
 
 | Design | Pause version (W × H × T, mm) | Glue-in version (mm) |
 |---|---|---|
 | Iced donut | 8.9 × 8.9 × 5.6 | 9.5 × 9.5 × 5.6 |
-| Little ghost | 9.5 × 10.9 × 5.0 | 10.1 × 11.6 × 5.0 |
+| Little ghost | 9.5 × 10.9 × 5.6 | 10.1 × 11.6 × 5.6 |
 | Strawberry (raised leafy cap across the top) | 11.2 × 11.3 × 5.6 | 12.0 × 12.0 × 5.6 |
 | Round penguin | 11.2 × 11.3 × 5.6 | 11.9 × 12.1 × 5.6 |
-| Pond frog | 11.8 × 10.5 × 5.0 | 12.6 × 11.2 × 5.0 |
+| Pond frog | 11.8 × 10.5 × 5.6 | 12.6 × 11.2 × 5.6 |
 | Paw (four oval toes and a raised pad) | 14.9 × 12.6 × 5.6 | 15.9 × 13.4 × 5.6 |
 | Avocado (raised flesh, recessed pit) | 9.8 × 12.5 × 5.6 | 10.4 × 13.4 × 5.6 |
 | Fried egg (wavy white, raised yolk) | 12.4 × 10.2 × 5.6 | 13.2 × 10.9 × 5.6 |
 | Daisy (8 long petals, raised centre) | 13.9 × 13.9 × 5.6 | 14.9 × 14.9 × 5.6 |
 | Mushroom (raised spots + raised white stem) | 14.0 × 12.9 × 5.6 | 15.0 × 13.8 × 5.6 |
-| Black cat (smooth head, yellow eyes) | 10.7 × 10.5 × 5.0 | 11.4 × 11.2 × 5.0 |
+| Black cat (smooth head, yellow eyes) | 10.7 × 10.5 × 5.6 | 11.4 × 11.2 × 5.6 |
 | Onigiri (two eyes, raised nori) | 12.7 × 11.5 × 5.6 | 13.5 × 12.2 × 5.6 |
 | Four-leaf clover (no stem, four raised leaves) | 13.5 × 13.5 × 5.6 | 14.4 × 14.4 × 5.6 |
-| Locked heart (engraved keyhole) | 15.2 × 14.7 × 5.0 | 16.2 × 15.7 × 5.0 |
+| Sweetheart (sleepy eyes and raised cheeks) | 15.2 × 14.7 × 5.6 | 16.2 × 15.7 × 5.6 |
 
 - **Tag:** 6 mm round NTAG213, up to about 0.45 mm thick. These only read when the phone almost touches the exact NFC spot (top back on iPhone, varies on Android), and some phones can't read them at all. Tap-test a bare tag on your phone and a friend's **before** buying a pack.
 - **Cord hole:** 1.8 mm, fits embroidery floss or 0.8 mm stretch cord. Not 1 mm cord.

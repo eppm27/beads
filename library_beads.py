@@ -290,29 +290,98 @@ def _tiny_berry(w):
     return outline, seeds, cap
 
 
-TINY = {
-    "capybara": lambda w: (_outline("capybara"), _pair(1.45, 4.1, 2.6) + _pair(1.05, 2.0, -5.6),
-                           circle(2.7, 0, 10.6)),
-    "cloud": lambda w: (_outline("cloud"), _pair(1.45, 3.6, 0.6),
-                        ellipse(1.9, 1.15, -6.4, -2.4) + ellipse(1.9, 1.15, 6.4, -2.4)),
-    "bao": lambda w: (_outline("bao"), _pair(1.4, 3.4, -1.6) + stroke_path([(0, 5.0), (0, 3.2)], w),
-                      ellipse(1.8, 1.1, -6.0, -4.0) + ellipse(1.8, 1.1, 6.0, -4.0)),
-    # KISS for the 6 mm set: the shape does the work, plus one or two signature details, no faces.
-    "berry": lambda w: _tiny_berry(w),
-    "donut": lambda w: (_outline("donut"), circle(2.6), DESIGNS["donut"]["fn"](1.0)[2]),  # icing + hole
-    "frog": lambda w: (_outline("frog"), _pair(1.2, 5.6, 6.0), CrossSection()),  # just the two eyes in the bumps
-    "ghost": lambda w: (_outline("ghost"), _eyes(0.95, 1.3, 3.0, 1.0), CrossSection()),  # just two eyes
-    "penguin": lambda w: (_outline("penguin"), _pair(1.0, 2.6, 3.65) + ellipse(1.35, .95, 0, .8), penguin(w)[2]),
-}
-TINY.update({k: DESIGNS[k]["fn"] for k in EXTRA_TINY})
+def tiny_frog(w):
+    eyes = arc(-5.6, 5.55, 1.35, 25, 155, w) + arc(5.6, 5.55, 1.35, 25, 155, w)
+    face = eyes + _pair(.76, 1.45, 1.45) + _smile(0, -1, 2.6, w)
+    return _outline("frog"), face, _eyes(1.52, 1, 6.1, -1.45)
+
+
+def tiny_ghost(w):
+    face = sleepy_eyes(3.25, 2.8, 1.45, w) + _smile(0, .15, 1.28, w)
+    return _outline("ghost"), face, _eyes(1.45, 1.02, 5.1, -.85)
+
+
+def tiny_donut(w):
+    # Fewer, shorter sprinkles leave enough icing between the grooves.
+    body, _, icing = donut(w)
+    details = circle(2.45)
+    for angle, tilt in [(15, 70), (75, -25), (135, 55), (195, 10), (255, 125), (315, 20)]:
+        x, y = _polar(5.65, angle)
+        dx, dy = _polar(.63, tilt)
+        details += stroke_path([(x-dx, y-dy), (x+dx, y+dy)], w)
+    return body, details, icing
+
+
+def tiny_cat(w):
+    outline, eyes, _ = cat(w)
+    mouth = _smile(-1.18, -1.1, 1.5, w) + _smile(1.18, -1.1, 1.5, w)
+    return outline, eyes + mouth, _eyes(1.48, 1.06, 6.15, -1.8)
+
+
+def tiny_heart(w):
+    face = sleepy_eyes(4, 2.35, 1.55, w) + _smile(0, -.25, 1.45, w)
+    return _outline("heart"), face, _eyes(1.68, 1.06, 6.4, -1.15)
+
+
+def tiny_rice(w):
+    body, _, wrap = rice(w)
+    face = _pair(1.02, 3.35, 1.8) + _smile(0, .55, 1.2, w)
+    return body, face, wrap
+
+
+def tiny_avocado(w):
+    body, _, flesh = avocado(w)
+    face = _pair(.96, 2.85, 5.4) + _smile(0, 4.05, 1.12, w)
+    return body, face + circle(3.8, 0, -3.55), flesh
+
+
+def tiny_berry(w):
+    body, _, crown = _tiny_berry(w)
+    face = _pair(1.02, 3.65, .05) + _smile(0, -1, 1.2, w)
+    seeds = _eyes(.9, 1.09, 2.8, -4.85) + ellipse(.84, 1.09, 0, -7.55)
+    return body, face + seeds, crown
+
+
+def tiny_centre(fn, x, y):
+    """Small faces on raised centres leave the outer silhouette intact."""
+    def draw(w):
+        outline, _, relief = fn(w)
+        face = _pair(w / 2, 1.97, .92) + _smile(0, -.65, 1.04, w)
+        return outline, face.translate((x, y)), relief
+    return draw
+
+
+def tiny_penguin(w):
+    body, _, tummy = penguin(w)
+    face = sleepy_eyes(2.75, 4.5, 1.24, w) + ellipse(1.35, .91, 0, .6)
+    return body, face, tummy
+
+
+TINY = {key: DESIGNS[key]["fn"] for key in EXTRA_TINY}
+TINY.update({
+    "berry": tiny_berry, "donut": tiny_donut, "frog": tiny_frog,
+    "ghost": tiny_ghost, "penguin": tiny_penguin, "cat": tiny_cat,
+    "heart": tiny_heart, "rice": tiny_rice, "avocado": tiny_avocado,
+    "egg": tiny_centre(egg, 1.32, .45), "daisy": tiny_centre(daisy, 0, 0),
+    "paw": tiny_centre(paw, 0, -1.95), "shroom": tiny_centre(shroom, 0, -9.1),
+})
 
 LIBRARY = ["capybara", "frog", "cloud", "berry", "donut", "bao", "ghost", "penguin"]
 # At tiny size only the shapes you can tell at a glance: the silhouette alone says what it is.
 TINY_KEEP = ["clover", "berry", "donut", "frog", "ghost", "penguin", "daisy", "egg", "rice", "shroom", "cat", "paw",
              "avocado", "heart"]
-TINY_TITLE = {"donut": "Iced donut", "ghost": "Little ghost"}
-TINY_IDEA = {"frog": "Hop over to my profile. Two eyes on top and it's a frog."}
-TINY_PAINT = {"penguin": ("#37465a", "#252337", "#ffffff")}
+TINY_TITLE = {"donut": "Iced donut", "ghost": "Little ghost", "heart": "Sweetheart"}
+TINY_IDEA = {"heart": "A link for someone you love."}
+TINY_PAINT = {
+    "cat": ("#2b2b30", "#ffd84d", "#ff9dae"),
+    "heart": ("#ff8fab", "#752543", "#ed416c"),
+    "penguin": ("#37465a", "#252337", "#ffffff"),
+    "berry": ("#f24f57", "#492332", "#63bc51"),
+    "egg": ("#ffffff", "#643620", "#ffbc24"),
+    "daisy": ("#ffffff", "#643620", "#ffd23f"),
+    "paw": ("#f5e6d3", "#712a40", "#f7a1b5"),
+    "shroom": ("#e5484d", "#492332", "#ffffff"),
+}
 PAINT = {  # suggested filament, line paint, blob paint
     "capybara": ("#c08a5b", "#2e211a", "#f5a524"),
     "frog": ("#8cc66d", "#22311d", "#f4a7b9"),
@@ -396,8 +465,9 @@ def build(key, style, p):
     need = pocket_r + p.wall
     fn = TINY[key] if p.tiny else LIBRARY_SHAPES.get(key, DESIGNS[key]["fn"])
     k = need / inscribed_r(fn(1.0)[0])
+    # Leave a small allowance above 0.8 mm for polygonal arcs.
     for _ in range(3):  # softening can nibble the outline, so re-check the tag still fits
-        outline, lines, blobs = (cs.scale((k, k)) for cs in fn(p.stroke / k))
+        outline, lines, blobs = (cs.scale((k, k)) for cs in fn((max(p.stroke, .84) if p.tiny else p.stroke) / k))
         outline = soften(outline, p.min_r)
         r_in = inscribed_r(outline)
         if r_in >= need - 0.02:
@@ -458,7 +528,7 @@ def main():
     ap.add_argument("--stroke", type=float, default=1.0, help="engraved line width")
     ap.add_argument("--engrave", type=float, default=0.6)
     ap.add_argument("--raised", type=float, default=0.8)
-    ap.add_argument("--tiny", action="store_true", help="simplified dot-eye faces for very small beads")
+    ap.add_argument("--tiny", action="store_true", help="compact faces for very small beads")
     ap.add_argument("--out", default="stl_library")
     ap.add_argument("--gallery")
     p = ap.parse_args()
@@ -484,10 +554,18 @@ def main():
                 if "svg" not in entry:  # preview from the first size/style built
                     x0, y0, x1, y1 = outline.bounds()
                     entry["bbox"] = [round(v, 2) for v in (x0, -y1, x1, -y0)]
+                    # The seeds share the engraving depth but use a lighter paint.
+                    if p.tiny and key == "berry":
+                        seeds = lines ^ rect(-20, -20, 20, -1.65)
+                        lines = lines - seeds
                     entry["svg"] = {
                         name: svg_paths(shape.simplify(0.008))
                         for name, shape in (("body", outline), ("lines", lines), ("blobs", blobs))
                     }
+                    if p.tiny and key == "berry":
+                        entry["svg"]["seeds"] = svg_paths(seeds.simplify(0.008))
+        if p.tiny and key == "berry":
+            entry["colors"] = [*entry["colors"], "#ffe9a7"]
         gallery.append(entry)
     if p.gallery:
         with open(p.gallery, "w", encoding="utf-8") as f:
