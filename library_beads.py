@@ -357,8 +357,36 @@ def tiny_penguin(w):
     return body, face, tummy
 
 
+@design("dumpling", "Dumpling", ("#ffdfad", "#633723", "#ff899b"),
+        "A favourite dumpling recipe.")
+def tiny_dumpling(w):
+    # Rounded tips and a crimped upper seam distinguish the crescent from bao.
+    body = _hull(ellipse(9.6, 8.25), _pair(3.2, 10.15, -4.95))
+    body -= circle(25, 0, -32.1)
+    pleats = CrossSection()
+    for x, y, tilt in [(-9, 1.7, -40), (-5, 5.4, -23), (0, 6.6, 0),
+                       (5, 5.4, 23), (9, 1.7, 40)]:
+        body += circle(3.05, x, y)
+        dx, dy = _polar(1.02, 90-tilt)
+        pleats += stroke_path([(x-dx, y-dy), (x+dx, y+dy)], w)
+    face = _pair(.97, 3.52, -.42) + _smile(0, -1.4, 1.27, w)
+    return body, pleats + face, _eyes(1.43, 1, 6.15, -2.44)
+
+
+def tiny_bao(w):
+    # Three short folds leave the sleepy eyes clear at a 6 mm tag scale.
+    dome = ellipse(10.45, 9.55, 0, -.83) ^ rect(-20, -8.45, 20, 20)
+    body = dome + ellipse(2.5, 1.96, 0, 8.28)
+    folds = stroke_path([(0, 6.15), (0, 3.62)], w)
+    for side in (-1, 1):
+        folds += stroke_path(bezier((3.2*side, 5.14), (4.25*side, 4.49), (4.76*side, 2.92)), w)
+    face = sleepy_eyes(3.48, -.25, 1.38, w) + _smile(0, -2.48, 1.19, w)
+    return body, folds + face, _eyes(1.48, 1.02, 5.85, -2.95)
+
+
 TINY = {key: DESIGNS[key]["fn"] for key in EXTRA_TINY}
 TINY.update({
+    "dumpling": tiny_dumpling, "bao": tiny_bao,
     "berry": tiny_berry, "donut": tiny_donut, "frog": tiny_frog,
     "ghost": tiny_ghost, "penguin": tiny_penguin, "cat": tiny_cat,
     "heart": tiny_heart, "rice": tiny_rice, "avocado": tiny_avocado,
@@ -456,7 +484,7 @@ SLIM_ACCENTS = {
 LIBRARY = ["capybara", "frog", "cloud", "berry", "donut", "bao", "ghost", "penguin"]
 # At tiny size only the shapes you can tell at a glance: the silhouette alone says what it is.
 TINY_KEEP = ["clover", "berry", "donut", "frog", "ghost", "penguin", "daisy", "egg", "rice", "shroom", "cat", "paw",
-             "avocado", "heart"]
+             "avocado", "heart", "dumpling", "bao"]
 TINY_TITLE = {"donut": "Iced donut", "ghost": "Little ghost", "heart": "Sweetheart"}
 TINY_IDEA = {"heart": "A link for someone you love."}
 TINY_PAINT = {

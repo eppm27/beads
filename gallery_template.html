@@ -177,7 +177,7 @@ let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem('beadbox.saved'))); } catch {}
 const idOf = d => size + '-' + d.key;
 const palettes = ['#ffe5e4','#e2efcf','#e5e2ff','#ffefc8','#d8f0fa','#f7dff0'];
-const order = ['berry','frog','donut','ghost','penguin','paw','clover','daisy','cat','shroom','avocado','rice','heart','egg'];
+const order = ['berry','frog','donut','ghost','penguin','paw','clover','daisy','cat','shroom','avocado','rice','heart','egg','dumpling','bao'];
 sets.tiny.sort((a,b) => order.indexOf(a.key) - order.indexOf(b.key));
 
 function bead(d) {

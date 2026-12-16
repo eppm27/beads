@@ -14,16 +14,16 @@ Swipe, drag or use the arrow keys to rotate a bead. Switch between **Glue-in** a
 
 | Collection | Tag | Designs | Glue in after printing | Pause during printing |
 | --- | --- | ---: | --- | --- |
-| Tiny | 6 mm | 14 | [Glue-in files](stl_tiny/glue) | [Pause files](stl_tiny/pause) |
+| Tiny | 6 mm | 16 | [Glue-in files](stl_tiny/glue) | [Pause files](stl_tiny/pause) |
 | Slim | 10 mm | 8 | [Glue-in files](stl_slim/glue) | [Pause files](stl_slim/pause) |
 
-[View all 22 designs side by side](preview_collection.png)
+[View all 24 designs side by side](preview_collection.png)
 
 **First print?** Test the bare tag with your phone before embedding it. Some phones struggle with 6 mm tags. The glue-in version lets you finish the print before fitting the tag.
 
 ## Tiny beads for a 6 mm tag
 
-These 14 designs pair rounded outlines with sleepy eyes, rosy cheeks and small painted details. Use a fine paint pen for the engraved faces.
+These 16 designs pair rounded outlines with sleepy eyes, rosy cheeks and small painted details. Use a fine paint pen for the engraved faces.
 
 | Design | Pause version (W × H × T, mm) | Glue-in version (mm) |
 |---|---|---|
@@ -41,6 +41,8 @@ These 14 designs pair rounded outlines with sleepy eyes, rosy cheeks and small p
 | Onigiri (two eyes, raised nori) | 12.7 × 11.5 × 5.6 | 13.5 × 12.2 × 5.6 |
 | Four-leaf clover (no stem, four raised leaves) | 13.5 × 13.5 × 5.6 | 14.4 × 14.4 × 5.6 |
 | Sweetheart (sleepy eyes and raised cheeks) | 15.2 × 14.7 × 5.6 | 16.2 × 15.7 × 5.6 |
+| Dumpling | 16.7 × 11.2 × 5.6 | 17.9 × 11.9 × 5.6 |
+| Sleepy bao | 11.0 × 9.8 × 5.6 | 11.7 × 10.5 × 5.6 |
 
 - **Tag:** 6 mm round NTAG213, up to about 0.45 mm thick. These only read when the phone almost touches the exact NFC spot (top back on iPhone, varies on Android), and some phones can't read them at all. Tap-test a bare tag on your phone and a friend's **before** buying a pack.
 - **Cord hole:** 1.8 mm, fits embroidery floss or 0.8 mm stretch cord. Not 1 mm cord.
