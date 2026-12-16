@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signature NFC beads</title>
+<meta name="claude:search" content="A gallery of cute 3D-printable bracelet bead designs that each hide an NFC tag, so a phone tap opens a link. The library edition prints in one colour on a shared makerspace printer and is finished with paint pens; switch between tiny and slim sizes and painted or as-printed previews. All designs are rounded with no sharp points. Includes a library visit checklist and Cura pause steps. Looks like a pastel bead catalogue or product lookbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe1ea,#2a1522);--ink:light-dark(#3a1b2b,#fbe9f0);--soft:light-dark(#7a4a60,#d9b3c4);--card:light-dark(#fff,#3a1f30);--plate:light-dark(#fff4f7,#4a2a3d);--line:light-dark(#f3c4d3,#5c3549);--accent:#e8336d;--cord:light-dark(#c25d82,#f08db0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.alt{background:var(--card)}.alt .step,.alt .card{background:var(--plate)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{max-width:64ch;color:var(--soft);font-size:17px;margin:14px 0 0}
+#strand{width:100%;height:auto;display:block;margin-top:clamp(12px,3vw,28px)}
+#strand g.bead{cursor:pointer}
+#strand g.bead:focus{outline:none}#strand g.bead:focus-visible path:nth-child(2){stroke:var(--accent);stroke-width:.6}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:18px}
+.seg{display:inline-flex;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px}
+.seg button{font:700 15px Nunito,sans-serif;color:var(--ink);background:none;border:0;border-radius:999px;min-height:40px;padding:0 15px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px;margin-top:22px}
+.card{background:var(--card);border-radius:22px;padding:14px 14px 18px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:20px}
+.card:target{box-shadow:0 0 0 3px var(--accent)}
+.plate{background:var(--plate);border-radius:16px;aspect-ratio:4/3;position:relative;overflow:hidden}
+.plate svg{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.size{font-weight:700;color:var(--soft);font-size:14px}
+.idea{margin:0;color:var(--soft)}
+.sw{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.sw span{display:inline-flex;align-items:center;gap:6px}
+.sw i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:inline-block}
+.file{font:600 13px ui-monospace,Consolas,monospace;color:var(--soft);overflow-wrap:anywhere}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:20px}
+.step{background:var(--card);border-radius:20px;padding:18px}
+.step b{display:block;font:600 30px Fredoka,sans-serif;color:var(--accent);line-height:1.1;margin-bottom:6px}
+.step p,.step li{color:var(--soft)}.step p{margin:6px 0 0}
+.step ul{margin:8px 0 0;padding-left:1.2em}.step li{margin:3px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:20px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.small .plate{aspect-ratio:1}.small .card{padding:10px}
+.small{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+code{font:600 14px ui-monospace,Consolas,monospace;background:var(--plate);padding:1px 5px;border-radius:6px}
+</style>
+</head>
+<body>
+<section class="band">
+  <div class="wrap">
+    <h1>Signature NFC beads</h1>
+    <p class="lead">Soft, rounded bracelet beads with no points or sharp corners, in two sizes: 14 tiny ones around a 6 mm NFC tag (mostly 9–14 mm, about half to two-thirds of a 5c coin), picked because you can tell what they are at a glance, and slim ones (13–19 mm) around a 10 mm tag. They print in one colour on the makerspace printer, then get finished with paint pens. Each one hides a tiny NFC tag, so a phone tap opens whatever link its wearer writes to it. Tap a bead to jump to it.</p>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Preview">
+        <button id="vp" aria-pressed="true">Painted</button><button id="vr" aria-pressed="false">As printed</button>
+      </div>
+      <div class="seg" role="group" aria-label="Size">
+        <button id="sT" aria-pressed="true">Tiny · 6 mm tag</button><button id="sS" aria-pressed="false">Slim · 10 mm tag</button>
+      </div>
+   </div>
+    <svg id="strand" viewBox="0 0 1200 350" role="img" aria-label="The beads strung on a cord with small spacer beads"></svg>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Library edition</h2>
+    <p class="lead">Every corner is rounded, the top and bottom edges are rounded over, and nothing thin sticks out. Eyes and lines are engraved into the surface, so paint sits in them. Blobs like blush, frosting and leaves stand up with rounded tops, so they're easy to dab. The tiny size keeps it simple: the shape does the work, plus one or two signature details (seeds, icing, spots, two eyes) and nothing else. The swatches show the filament colour first, then the two paint colours. Any light filament works if the library doesn't have that colour.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Two ways to fit the tag</h2>
+    <div class="two">
+      <div class="step"><b>Glue-in · no pause</b><h3>Safest for a first visit</h3><p>A round recess sits on the back of the bead. Print it like any other model, then glue the tag in at home and seal it with a drop of UV resin, clear nail polish or a round sticker. Tap the back of the bead with the phone. Its side walls are 0.3 mm thicker so the rim around the recess stays strong. Files: <code>stl_tiny/glue/</code> or <code>stl_slim/glue/</code></p></div>
+      <div class="step"><b>Pause · sealed inside</b><h3>Hidden tag, ask first</h3><p>The tag ends up inside the bead. In Cura choose Extensions → Post Processing → Modify G-Code → Add a script → <em>Pause at height</em>, and set it to <strong id="pz"></strong>. Check the preview: the pocket should still be open on the layer before the pause. When it pauses, press the sticker flat into the pocket and resume. Files: <code>stl_tiny/pause/</code> or <code>stl_slim/pause/</code></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>At the library</h2>
+    <p class="lead">The Learning Space at The Connection, Rhodes runs free self-led Open Maker sessions. You run the printer yourself with a facilitator in the room.</p>
+    <div class="steps">
+      <div class="step"><b>Before you go</b><ul><li>Be 16+ with a full library membership (free to join)</li><li>Do a facilitator-led Open Maker Workshop and the Safety Induction</li><li>Book a session on Humanitix: Mondays and Thursdays, 6–8pm</li><li>Wear enclosed shoes</li><li>Bring the STL files on a USB stick</li></ul></div>
+      <div class="step"><b>Ask the facilitator</b><ul><li>Which filament colours do you have today?</li><li>Can I add a pause to put an NFC sticker in?</li><li>Is there a time limit per print or per session?</li><li>Can I fit several beads on one plate?</li><li>Is it OK to swap filament mid-print?</li></ul></div>
+      <div class="step"><b>Cura settings</b><ul><li>Layer height 0.2 mm, and initial layer 0.2 mm too</li><li>No supports: the cord hole is teardrop-shaped</li><li>Flat side down, as the file loads</li><li>Infill around 20%, 3 walls (the slim beads are small, so the walls do most of the work)</li><li>Skip the brim if you can. If you use one, trim it off fully and sand the edge</li></ul></div>
+      <div class="step"><b>Finish at home</b><ul><li>Fill engraved lines with a fine paint pen, then wipe the surface with a damp cloth so paint stays only in the grooves</li><li>Dab the raised bits</li><li>Run a fingertip round each bead and sand any rough bit with fine sandpaper (400+ grit)</li><li>Add a clear coat so paint survives the bracelet's life</li><li>Write and test the link before sealing the tag</li></ul></div>
+    </div>
+    <p class="note">Session details are from the City of Canada Bay Open Maker pages. The 2026 sessions are listed up to 17 December and the library closes over Christmas, so check the 2027 dates and printer details when you book: 9911 6332. Print time is a rough guess, about 20–40 minutes a bead. Cura's estimate is the real number.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Making something pop up</h2>
+    <div class="steps">
+      <div class="step"><h3>Write a link</h3><p>Use a free app like NFC Tools. A URL works on iPhone and Android, and an Instagram or LinkedIn profile opens straight in its app.</p></div>
+      <div class="step"><h3>Test before sealing</h3><p>Write and tap-test the bare tag first, so a dud never ends up glued or printed in.</p></div>
+      <div class="step"><h3>Gift it unlocked</h3><p>Each friend writes their own link. When it's final, set a password or lock it so nobody else can rewrite it.</p></div>
+      <div class="step"><h3>Tags that fit</h3><p>Round NTAG213 or NTAG215 stickers: 6 mm across (up to about 0.45 mm thick) for tiny beads, 10 mm for slim. 6 mm tags only read when the phone almost touches the exact NFC spot, and some phones can't read them at all, so tap-test a bare one on your phone and a friend's before buying a pack.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const SETS = {tiny: __TINY__, slim: __SLIM__};
+let LIB = SETS.tiny;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let raw = false, tag = '6';
+const MONO = '#f6efe6', EDGE = 'rgba(40,20,30,.35)';
+
+function libSVG(d, shadow) {
+  const [b, l, t] = raw ? [MONO, 'rgba(70,40,50,.42)', MONO] : d.colors;
+  return (shadow ? `<path d="${d.svg.body}" fill="rgba(60,20,40,.16)" fill-rule="evenodd" transform="translate(.5,.9)"/>` : '') +
+    `<path d="${d.svg.body}" fill="${b}" stroke="${EDGE}" stroke-width=".22" fill-rule="evenodd"/>` +
+    `<path d="${d.svg.blobs}" fill="${t}" stroke="${raw ? EDGE : 'rgba(40,20,30,.22)'}" stroke-width=".18" fill-rule="evenodd"/>` +
+    `<path d="${d.svg.lines}" fill="${l}" fill-rule="evenodd"/>`;
+}
+const vb = d => { const [x0, y0, x1, y1] = d.bbox; return `${x0 - 2} ${y0 - 2} ${x1 - x0 + 4} ${y1 - y0 + 4}`; };
+
+function grid() {
+  document.getElementById('grid').innerHTML = LIB.map(d => {
+    const s = d.sizes[tag];
+    return `<article class="card" id="${esc(d.key)}">
+      <div class="plate"><svg viewBox="${vb(d)}" aria-label="${esc(d.title)} bead, top view">${libSVG(d, true)}</svg></div>
+      <div class="meta"><h3>${esc(d.title)}</h3><span class="size">${s.pause.w} × ${s.pause.h} mm</span></div>
+      <p class="idea">${esc(d.idea)}</p>
+      <div class="sw">${['filament', 'line paint', 'dab paint'].map((n, i) => `<span><i style="background:${d.colors[i]}"></i>${n}</span>`).join('')}</div>
+      <div class="file">pause: ${s.pause.w} × ${s.pause.h} × ${s.pause.t} mm<br>glue: ${s.glue.w} × ${s.glue.h} × ${s.glue.t} mm<br>${tag === '6' ? 'stl_tiny' : 'stl_slim'}/…/lib_${esc(d.key)}_…_${tag}mm.stl</div>
+    </article>`;
+  }).join('');
+}
+
+function strand() {
+  const W = 1200, n = LIB.length, k = Math.min(8, 112 / Math.max(...LIB.map(d => d.bbox[2] - d.bbox[0])));
+  const P = t => [40 + t * (W - 80), 90 + 150 * Math.sin(Math.PI * t)];
+  const spacers = ['#ffd3e0', '#c9e8ff', '#fff1a8', '#d7f5c9', '#e6dcff'];
+  let out = `<path d="M${Array.from({length: 61}, (_, i) => P(i / 60).map(v => v.toFixed(1)).join(',')).join(' L')}" fill="none" stroke="var(--cord)" stroke-width="3" stroke-linecap="round"/>`;
+  for (let i = 0; i <= n; i++) {
+    const [x, y] = P((i + 0.5) / (n + 1));
+    out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${spacers[i % 5]}" stroke="rgba(40,20,30,.3)" stroke-width="1.2"/>`;
+  }
+  LIB.forEach((d, i) => {
+    const t = (i + 1) / (n + 1), [x, y] = P(t), [x2, y2] = P(t + 0.001);
+    const ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
+    out += `<g class="bead" tabindex="0" role="link" aria-label="${esc(d.title)}" data-k="${esc(d.key)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${k})">${libSVG(d, true)}</g>`;
+  });
+  const svg = document.getElementById('strand');
+  svg.innerHTML = out;
+  svg.querySelectorAll('g.bead').forEach(g => {
+    const go = () => { location.hash = g.dataset.k; document.getElementById(g.dataset.k).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+}
+
+function render() {
+  grid(); strand();
+  const pz = LIB[0].sizes[tag].pause.pause;
+  document.getElementById('pz').textContent = `${(pz + 0.1).toFixed(1)} mm for the ${tag === '6' ? 'tiny' : 'slim'} beads (the tag pocket ends at ${pz.toFixed(1)} mm; 0.2 mm layers)`;
+}
+const pick = (on, off, fn) => document.getElementById(on).addEventListener('click', () => {
+  document.getElementById(on).setAttribute('aria-pressed', 'true'); document.getElementById(off).setAttribute('aria-pressed', 'false'); fn(); render();
+});
+pick('vp', 'vr', () => raw = false); pick('vr', 'vp', () => raw = true);
+pick('sT', 'sS', () => { LIB = SETS.tiny; tag = '6'; }); pick('sS', 'sT', () => { LIB = SETS.slim; tag = '10'; });
+render();
+}
+</script>
+</body>
+</html>

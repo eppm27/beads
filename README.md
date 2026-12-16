@@ -1,0 +1,159 @@
+# NFC bracelet bead
+
+A 3D-printed bead that slides onto a bracelet cord and holds a tiny round NFC tag.
+Tap your phone on it to open a link, share a contact, run a shortcut, and so on.
+
+![beads](preview_beads_12mm.png)
+
+## ★★★★★ Tiny beads for a 6 mm tag (about half a 5c coin)
+
+`stl_tiny/pause/` and `stl_tiny/glue/`. Keep it simple: 14 designs you can recognise at a glance from the outline alone, each with one or two signature details and no faces: strawberry (leafy cap + 5 seeds), iced donut (icing + hole), frog (two eyes in the bumps), ghost (two eyes), penguin (white eye dots + white tummy, one white paint pen).
+
+| Design | Pause version (w × h × thick) | Glue-in version |
+|---|---|---|
+| Iced donut | 8.9 × 8.9 × 5.6 mm | 9.5 × 9.5 × 5.6 mm |
+| Little ghost | 9.5 × 10.9 × 5.6 | 10.1 × 11.6 × 5.6 |
+| Strawberry (raised leafy cap across the top) | 11.2 × 11.3 × 5.6 | 12.0 × 12.1 × 5.6 |
+| Round penguin | 11.2 × 11.3 × 5.6 | 11.9 × 12.1 × 5.6 |
+| Pond frog | 11.8 × 10.5 × 5.6 | 12.6 × 11.2 × 5.6 |
+| Paw (paw-shaped, raised pink pad + toe beans) | 13.2 × 11.2 × 5.6 | 14.1 × 11.9 × 5.6 |
+| Avocado (two eyes, raised pit) | 9.5 × 12.0 × 5.6 | 10.1 × 12.8 × 5.6 |
+| Fried egg (smooth oval, raised yolk) | 11.4 × 9.0 × 5.6 | 12.2 × 9.6 × 5.6 |
+| Daisy (8 long petals, raised centre) | 13.9 × 13.9 × 5.6 | 14.9 × 14.9 × 5.6 |
+| Mushroom (raised spots + raised white stem) | 12.7 × 11.4 × 5.6 | 13.6 × 12.2 × 5.6 |
+| Black cat (smooth head, yellow eyes) | 10.7 × 10.5 × 5.6 | 11.4 × 11.2 × 5.6 |
+| Onigiri (two eyes, raised nori) | 12.7 × 11.5 × 5.6 | 13.5 × 12.2 × 5.6 |
+| Four-leaf clover (no stem, four raised leaves) | 13.5 × 13.5 × 5.6 | 14.4 × 14.4 × 5.6 |
+| Locked heart (engraved keyhole) | 13.6 × 13.4 × 5.6 | 14.5 × 14.3 × 5.6 |
+
+- **Tag:** 6 mm round NTAG213, up to about 0.45 mm thick. These only read when the phone almost touches the exact NFC spot (top back on iPhone, varies on Android), and some phones can't read them at all. Tap-test a bare tag on your phone and a friend's **before** buying a pack.
+- **Cord hole:** 1.8 mm, fits embroidery floss or 0.8 mm stretch cord. Not 1 mm cord.
+- **Details:** engraved 0.4 mm deep, raised 0.6 mm, edges rounded 0.6 mm. Print at 0.2 mm layers or finer with the standard 0.4 mm nozzle; a paint pen with a fine tip works best.
+- **Pause version:** in Cura, *Pause at height* at **4.3 mm** (pocket ends at 4.2). The glue-in version needs no pause.
+- Regenerate with: `python library_beads.py --tiny --tag-d 6 --tag-t 0.4 --cord-d 1.8 --round 0.6 --min-r 0.8 --stroke 0.8 --engrave 0.4 --raised 0.6 --bottom 0.8 --mid 0.6 --styles pause --wall 1.2 --out stl_tiny` (and `--styles glue --wall 1.5`).
+
+## ★★★★ Slim beads for a 10 mm tag
+
+`stl_slim/pause/` and `stl_slim/glue/`. The same 8 rounded designs, made as small as a 10 mm tag allows, for a friendship bracelet. The gallery page `bead_gallery.html` shows these.
+
+| Design | Pause version (w × h × thick) | Glue-in version |
+|---|---|---|
+| Sprinkle donut | 12.9 × 12.9 × 7.0 mm | 13.5 × 13.5 × 6.6 mm |
+| Sleepy capybara | 12.9 × 18.4 × 7.0 | 13.5 × 19.3 × 6.6 |
+| Shy ghost | 13.7 × 15.8 × 7.0 | 14.4 × 16.5 × 6.6 |
+| Strawberry | 16.3 × 16.4 × 7.0 | 17.1 × 17.2 × 6.6 |
+| Round penguin | 16.2 × 16.4 × 7.0 | 16.9 × 17.2 × 6.6 |
+| Pond frog | 17.1 × 15.2 × 7.0 | 17.9 × 15.9 × 6.6 |
+| Sleepy bao | 17.4 × 15.1 × 7.0 | 18.2 × 15.8 × 6.6 |
+| Sleepy cloud | 18.8 × 13.9 × 7.0 | 19.6 × 14.6 × 6.6 |
+
+- **What changed from the regular library edition:** side walls are 1.2 mm (1.5 mm on the glue-in version, so the rim around the back recess stays strong), the cord hole is 2.0 mm (fits about 1 mm stretch cord or embroidery floss), the edge rounding is 0.8 mm, and the engraved lines are 0.9 mm wide.
+- **Pause version:** in Cura, *Pause at height* at **5.3 mm**. The tag pocket ends at 5.2. Check the preview.
+- **Glue-in version:** no pause. Glue the tag into the back recess and seal it. Tap the back with the phone.
+- Regenerate with: `python library_beads.py --tag-d 10 --styles pause --wall 1.2 --cord-d 2.0 --round 0.8 --stroke 0.9 --out stl_slim`, and for glue `--styles glue --wall 1.5`.
+
+## ★★★★ Library edition (regular size)
+
+Made for the free Open Maker sessions at The Learning Space, Rhodes (one filament color, Cura, you run the printer yourself).
+Designs: capybara, frog, cloud, strawberry (round leaves), sprinkle donut, sleepy bao, shy ghost and round penguin. Each comes with 10 and 12 mm tags in `stl_library/`. The gallery page is `bead_gallery.html`.
+
+- **Soft and rounded, nothing sharp.** Every outline corner has at least a 1 mm radius, anything thinner than 2 mm that sticks out is removed, the top and bottom edges are rounded over (1.2 mm radius, one layer at a time), and the raised bits have rounded tops. After printing, run a fingertip around each bead and sand any rough spot with 400+ grit sandpaper. Skip the brim if you can.
+- **One color, then paint.** Lines (eyes, mouths, seeds, sprinkles, pleats) are **engraved 0.6 mm**. Color them in with a fine paint pen and wipe the surface with a damp cloth. Blobs (blush, frosting, leaves, yuzu, penguin face) are **raised 0.8 mm**, ready to dab with paint. Finish with a clear coat.
+- **`stl_library/glue/`: no pause needed.** There's a round recess on the back. Glue the tag in afterwards and seal it with UV resin, clear nail polish or a sticker. Tap the back with the phone. Use 12 mm tags for this version.
+- **`stl_library/pause/`: tag sealed inside.** In Cura go to Extensions → Post Processing → Modify G-Code → Add a script → *Pause at height*, and set it to **6.3 mm**. The pocket ends at 6.2, and you should check the preview. Ask the facilitator first.
+- **Cura settings:** 0.2 mm layers (initial layer 0.2 too), no supports, flat side down, about 20% infill, 3 walls. Avoid a brim, since removing it can leave a sharp lip. If you need one, trim it fully and sand the edge.
+- **Ask the facilitator:** which colors they have, whether pausing to insert a sticker is OK, time limits, and whether you can print several beads on one plate.
+- **Booking:** you need to be 16+, have a free library membership, do the Safety Induction and a workshop, and book on Humanitix. Sessions are Monday and Thursday, 6–8pm. Check the 2027 dates; phone 9911 6332.
+
+Make more with `python library_beads.py`. Each design is three 2D shapes: the outline, the engraved lines and the raised blobs.
+
+## ★★★ Signature bead collection (8 designs)
+
+*Older multi-color set. These don't have the rounded edges or corners of the library edition (the mixtape has corners and the strawberry has pointy leaves), so use the library edition for anything you'll wear or give away.*
+Capybara, onigiri, toast, toadstool, frog, sleepy cloud, mixtape and strawberry. Each comes in a 10 mm and a 12 mm tag version in `stl_signature/`.
+Every bead has the same inside and prints the same way: **pause at Z 6.2** (drop the tag in), **color change at 6.8** (details), **color change at 7.2** (top bits). Make more with `python signature_beads.py`. New designs are just three 2D layers, and the builder scales them so the tag fits.
+
+## ★★ Signature bead: sleepy capybara with a yuzu
+
+![capybara bead](preview_capy.png)
+
+`stl_capy/capy_bead_12mm.stl` (16.8 × 24.6 × 7.8 mm) and `capy_bead_10mm.stl` (14.7 × 21.5 × 7.8 mm).
+The bead is the same for everyone. The tag is sealed inside, and each friend writes their own link to it.
+
+**Three colors from a single nozzle** (0.2 mm layers):
+1. Brown body → **pause** after Z = **6.2**. Drop the tag in and resume.
+2. **Color change** after Z = **6.8** → dark brown or black (sleepy eyes, nostrils, mouth, leaf).
+3. **Color change** after Z = **7.2** → orange (top of the yuzu).
+
+Skip steps 2–3 and it still looks cute in one color (cream or matte brown). The details are raised 0.4 mm and the yuzu stands 1.0 mm. Lines are 0.9 mm wide, so use a 0.4 mm nozzle (not 0.6).
+
+The cord hole is 2.8 mm and runs side to side behind the eyes. Regenerate with `python capy_bead.py --cord-d 2.2` and so on.
+
+## ★ The "@" centerpiece bead (friendship bracelet → socials / portfolio)
+
+![@ beads](preview_at_beads.png)
+
+`stl_at_beads/tag10mm` and `tag12mm`: circle, square and heart. The tag is sealed inside, there's a raised `@` on top, and a **2.8 mm cord hole** that fits stretch cord or a few strands of embroidery floss.
+
+| Tag | Circle / square | Heart |
+|---|---|---|
+| 12 mm (easier to tap) | 16.1 × 16.1 × 7.4 mm | 19.9 × 17.7 × 7.4 mm |
+| 10 mm (smaller) | 14.1 × 14.1 × 7.4 mm | 17.2 × 15.3 × 7.4 mm |
+
+**Slicer setup** (0.2 mm layers, 0.4 mm nozzle):
+1. **Pause** after the layer ending at **Z = 6.2** (slider at 6.4). Drop the tag in, sticky side down, and resume.
+2. **Color change** after the layer ending at **Z = 6.8** (slider at 7.0). Swap filament so the `@` comes out in a second color.
+
+On a Bambu with AMS you can skip step 2 and paint the `@` with the paint tool instead. Step 1 is still a manual pause.
+
+**What pops up:** write a **URL** to the tag, such as your Instagram or LinkedIn profile or your portfolio. Even better, use a link-in-bio page or short link you control, so you can change where it goes later. Lock or password-protect the tag once it's finished, so strangers can't rewrite it.
+
+Other symbols: `python nfc_bead.py --tag-d 12 --styles sealed --symbol "@" --cord-d 2.8 --cover 0.6` (swap `@` for a letter like `K`, `#`, `♥`, and so on).
+
+## What's here
+
+| File | What it is |
+|---|---|
+| `stl_beads/tag5mm`, `tag6mm`, `tag10mm`, `tag12mm`, `tag13mm` | Ready-to-slice STLs. 3 shapes (circle, square, heart) × 2 styles (open, sealed) |
+| `nfc_bead.py` | The generator. Change tag size, cord hole, thickness and so on, then regenerate |
+| `stl_flat_charms/`, `nfc_charm.py`, `preview_flat_charms.png` | First idea: flat dangle charms, connectors and strap sliders. Kept as a bonus |
+
+## 1. Pick a tag
+
+- **Type:** NTAG213 (144 bytes, fine for a URL) or NTAG215/216 (more room, e.g. a contact card). They work with iPhone and Android.
+- **Size:** smaller tags read less reliably. **12–13 mm** is the sweet spot for a bead. A 10 mm tag works, but you have to touch the phone's exact NFC spot (top edge on iPhone, middle of the back on most Androids).
+- **Tiny 5–6 mm tags** fit a ~10 mm bead (see `preview_beads_6mm.png`). Their antenna is very small, though: expect a read range of only a few mm, and some phones can't read them at all. **Test the bare tag against your phone first.** These beads use a thinner 0.6 mm cover (`--cover 0.6`). Make that 0.4 if reads are flaky.
+- **Measure it with calipers** before printing. Stickers are usually 0.3–0.5 mm thick. Epoxy "micro" tags are 1–2 mm, so regenerate with `--tag-t`.
+
+## 2. Pick a style
+
+**Open** (easiest, no pause): a shallow recess on top. Print the bead, stick or glue the tag in, then optionally seal it with a drop of UV resin or clear nail polish. Good for a first test.
+
+**Sealed** (cleanest, tag fully hidden): pause the print and drop the tag in.
+1. Slice at **0.2 mm layers** (first layer 0.2 too), so the pause lands on a layer boundary.
+2. Add a pause **after the layer ending at Z = 5.4 mm**, which is the first layer that covers the pocket at 5.6 mm.
+   - Bambu Studio / OrcaSlicer: move the layer slider to 5.6, right-click → *Add pause*.
+   - PrusaSlicer: at layer 5.6, click the "+" → *Add pause print*.
+   - Check the preview: the pocket should still be open at the paused layer.
+3. When it pauses, peel the sticker backing and press the tag flat into the pocket so the nozzle can't drag it. Then resume.
+
+## 3. Print settings
+
+- PLA or PETG. PETG survives sweat, sun and wear better.
+- **Avoid metal-filled, "real metal" or carbon-fiber filaments.** They can block NFC. Silk, matte and glitter PLA are fine.
+- The cord hole is teardrop-shaped, so it prints cleanly with **no supports**. Print the bead flat side down.
+- Default hole is **2.2 mm**, which fits 0.8–1.2 mm stretch cord. For thicker cord use `--cord-d 3` (and so on).
+
+## 4. Program the tag
+
+Use a free app like **NFC Tools** (iOS/Android). **Write and test the tag before you embed it**, so a dud tag doesn't waste a print. You can still rewrite it through the plastic later. Only use "lock" when you're 100% done, because it's permanent.
+
+## Regenerating
+
+```
+pip install manifold3d numpy
+python nfc_bead.py --tag-d 12 --tag-t 0.45 --cord-d 2.4 --shapes heart --styles sealed
+```
+
+Run `python nfc_bead.py -h` for all options (wall, cover thickness, minimum height, clearance…).
+A sealed bead prints its own pause height in the output, so use that number if you change anything.
