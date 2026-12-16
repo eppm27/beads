@@ -301,15 +301,42 @@ def tiny_ghost(w):
     return _outline("ghost"), face, _eyes(1.45, 1.02, 5.1, -.85)
 
 
-def tiny_donut(w):
-    # Fewer, shorter sprinkles leave enough icing between the grooves.
-    body, _, icing = donut(w)
-    details = circle(2.45)
-    for angle, tilt in [(15, 70), (75, -25), (135, 55), (195, 10), (255, 125), (315, 20)]:
-        x, y = _polar(5.65, angle)
-        dx, dy = _polar(.63, tilt)
+def happy_donut(w, tiny=False):
+    # Offset the dimple to leave a continuous band of icing for the smile.
+    edge = []
+    for a in np.linspace(0, math.tau, 256, endpoint=False):
+        r = 8.25 + .58 * math.sin(8*a)
+        edge.append((r*math.cos(a), r*math.sin(a)))
+    icing = CrossSection([edge]) - circle(3.0, 0, 1.3)
+    details = circle(2.05, 0, 1.3) + _pair(1.07, 3.85, -2.65)
+    details += _smile(0, -3.96, 1.55, w)
+    angles = (22, 90, 158) if tiny else (14, 52, 90, 128, 166)
+    for i, a in enumerate(angles):
+        x, y = _polar(5.99, a)
+        dx, dy = _polar(.59, 35 if i % 2 else -38)
         details += stroke_path([(x-dx, y-dy), (x+dx, y+dy)], w)
-    return body, details, icing
+    return circle(10.2), details, icing
+
+
+def happy_clover(w):
+    body, _, leaves = clover(w)
+    # Join the four leaves only at the centre, keeping the outer notches.
+    relief = leaves + circle(5.65)
+    face = _pair(1.02, 3.15, 1.25) + _smile(0, -.35, 1.55, w)
+    return body, face + _eyes(1.34, .83, 5.16, -1.88), relief
+
+
+def baby_penguin(w):
+    # A squat chick with a raised white bib and a flipper lifted in greeting.
+    body = ellipse(9.52, 10.2, 0, -.3)
+    body += ellipse(2.12, 4.12, -9.04, -2.3, -32)
+    body += ellipse(2.16, 4.36, 9.28, .38, -40)
+    body += _eyes(2.65, 1.67, 3.85, -9.64)
+    bib = ellipse(6.72, 6.19, 0, -2.62) + _pair(4.08, 2.64, 3.27)
+    beak = _hull(circle(.63, 0, .18), _pair(.68, .83, .89))
+    eyes = _eyes(1.01, 1.27, 3.07, 3.58)
+    cheeks = _eyes(1.27, .88, 4.18, -1.56)
+    return body, eyes + beak + cheeks, bib
 
 
 def tiny_cat(w):
@@ -351,12 +378,6 @@ def tiny_centre(fn, x, y):
     return draw
 
 
-def tiny_penguin(w):
-    body, _, tummy = penguin(w)
-    face = sleepy_eyes(2.75, 4.5, 1.24, w) + ellipse(1.35, .91, 0, .6)
-    return body, face, tummy
-
-
 @design("dumpling", "Dumpling", ("#ffdfad", "#633723", "#ff899b"),
         "A favourite dumpling recipe.")
 def tiny_dumpling(w):
@@ -387,8 +408,8 @@ def tiny_bao(w):
 TINY = {key: DESIGNS[key]["fn"] for key in EXTRA_TINY}
 TINY.update({
     "dumpling": tiny_dumpling, "bao": tiny_bao,
-    "berry": tiny_berry, "donut": tiny_donut, "frog": tiny_frog,
-    "ghost": tiny_ghost, "penguin": tiny_penguin, "cat": tiny_cat,
+    "berry": tiny_berry, "donut": lambda w: happy_donut(w, tiny=True), "clover": happy_clover, "frog": tiny_frog,
+    "ghost": tiny_ghost, "penguin": baby_penguin, "cat": tiny_cat,
     "heart": tiny_heart, "rice": tiny_rice, "avocado": tiny_avocado,
     "egg": tiny_centre(egg, 1.32, .45), "daisy": tiny_centre(daisy, 0, 0),
     "paw": tiny_centre(paw, 0, -1.95), "shroom": tiny_centre(shroom, 0, -9.1),
@@ -424,21 +445,6 @@ def slim_berry(w):
     return body, face + seeds, crown
 
 
-def slim_donut(w):
-    # Keep the sprinkles clear of both edges of the scalloped icing.
-    edge = []
-    for a in np.linspace(0, math.tau, 256, endpoint=False):
-        r = 8.05 + .62 * math.sin(8*a)
-        edge.append((r*math.cos(a), r*math.sin(a)))
-    icing = CrossSection([edge]) - circle(3.26)
-    marks = circle(2.17)
-    for i, tilt in enumerate((70, -43, 16, 86, -31, 42, -14, 63)):
-        x, y = _polar(5.73, 11.25 + i*45)
-        dx, dy = _polar(.66, tilt)
-        marks += stroke_path([(x-dx, y-dy), (x+dx, y+dy)], w)
-    return circle(10.2), marks, icing
-
-
 def slim_bao(w):
     body = ellipse(10.65, 9.28, 0, -1.05) ^ rect(-20, -8.45, 20, 20)
     body += ellipse(2.45, 1.67, 0, 7.93)
@@ -459,25 +465,20 @@ def slim_ghost(w):
     return body, face, _eyes(1.48, .96, 5.4, -.8)
 
 
-def slim_penguin(w):
-    body, _, _ = penguin(w)
-    mask = ellipse(6.68, 7.36, 0, -3.22) + _pair(3.71, 2.63, 3.46)
-    beak = _hull(circle(.58, 0, -.01), _pair(.66, .77, .74))
-    return body, sleepy_eyes(2.94, 4.22, 1.32, w) + beak, mask
-
-
 SLIM = {
     "capybara": slim_capybara, "frog": slim_frog, "cloud": slim_cloud,
-    "berry": slim_berry, "donut": slim_donut, "bao": slim_bao,
-    "ghost": slim_ghost, "penguin": slim_penguin,
+    "berry": slim_berry, "donut": happy_donut, "bao": slim_bao,
+    "ghost": slim_ghost, "penguin": baby_penguin,
 }
 
 # Fourth paint colour, the surface to paint, and a separating height in mm.
 # Both styles have a clear gap between the selected details and the rest.
-SLIM_ACCENTS = {
+ACCENTS = {
     "capybara": ("Muzzle", "#f3c694", "blobs", 0),
     "berry": ("Seeds", "#ffebaa", "lines", -1.65),
-    "penguin": ("Beak", "#ffaf35", "lines", 1.58),
+    "penguin": ("Beak", "#ffa22c", "lines", 1.4),
+    "clover": ("Blush", "#ff92a9", "lines", -.39),
+    "donut": ("Sprinkles", "#ffefba", "lines", 0),
 }
 
 
@@ -657,6 +658,12 @@ def main():
         entry = dict(key=key, title=(TINY_TITLE if p.tiny else {}).get(key, meta["title"]), idea=(TINY_IDEA if p.tiny else {}).get(key, meta["idea"]), colors=(TINY_PAINT if p.tiny else {}).get(key) or PAINT.get(key, meta["colors"]), sizes={})
         if slim and key == "berry":
             entry["colors"] = ("#ee485a", "#492332", "#59b952")
+        if slim or p.tiny:
+            entry["colors"] = {
+                "penguin": ("#384967", "#282237", "#fffdf7"),
+                "clover": ("#39865a", "#203f32", "#91df83"),
+                "donut": ("#e5a966", "#572d31", "#ff9fc0"),
+            }.get(key, entry["colors"])
         for tag_d in tags:
             p.tag_d = tag_d
             for style in p.styles:
@@ -674,9 +681,22 @@ def main():
                 if "svg" not in entry:  # preview from the first size/style built
                     x0, y0, x1, y1 = outline.bounds()
                     entry["bbox"] = [round(v, 2) for v in (x0, -y1, x1, -y0)]
-                    if slim and key in SLIM_ACCENTS:
-                        label, color, part, cutoff = SLIM_ACCENTS[key]
-                        accent = (lines if part == "lines" else blobs) ^ rect(-30, -30, 30, cutoff)
+                    if (slim and key in ACCENTS) or (p.tiny and key in ("penguin", "clover", "donut")):
+                        label, color, part, cutoff = ACCENTS[key]
+                        if key == "penguin":
+                            # Separate cheeks from the beak and eyes on both sizes.
+                            cutoff = 1.4 if slim else 1.0
+                            blush = lines ^ rect(-30, -30, 30, -.3)
+                            lines = lines - blush
+                        if key == "clover":
+                            accent = sum((c for c in lines.decompose()
+                                          if c.bounds()[3] < 0 and abs(c.bounds()[0]) > 2), CrossSection())
+                        elif key == "donut":
+                            # The sprinkles flank the dimple, so isolate by component.
+                            accent = sum((c for c in lines.decompose()
+                                          if c.bounds()[1] > 0), CrossSection())
+                        else:
+                            accent = (lines if part == "lines" else blobs) ^ rect(-30, -30, 30, cutoff)
                         if part == "lines":
                             lines = lines - accent
                         else:
@@ -693,6 +713,9 @@ def main():
                     }
                     if "accent" in entry:
                         entry["svg"]["accent"] = svg_paths(accent.simplify(.008))
+                        if key == "penguin":
+                            entry["svg"]["blush"] = svg_paths(blush.simplify(.008))
+                            entry["colors"].append("#ff98a8")
                     if p.tiny and key == "berry":
                         entry["svg"]["seeds"] = svg_paths(seeds.simplify(0.008))
         if p.tiny and key == "berry":

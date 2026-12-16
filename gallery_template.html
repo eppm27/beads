@@ -49,9 +49,9 @@ h1 span{color:#cf3766}
 .plate svg{width:78%;height:78%;min-width:0;min-height:0;overflow:visible}
 dialog .plate svg{height:90%;margin:0}
 .heart,.close{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#ffffffec;position:absolute;top:13px;right:13px}
-.meta{padding:17px 18px 18px}
+.meta{padding:17px 18px 18px;gap:5px;flex-wrap:wrap}
 .meta strong,h3{font:580 22px Fredoka}
-.dots{display:flex;padding-left:6px}
+.dots{flex-shrink:0;display:flex;padding-left:6px}
 .dots i,.sw i{display:inline-block;width:19px;height:19px;border-radius:50%;border:1px solid #42203322;box-shadow:0 0 0 2px white;margin-left:-2px}
 .grid{margin-bottom:48px}
 dialog p{color:var(--soft)}
@@ -189,7 +189,7 @@ function bead(d) {
   return `<g transform="translate(.14 .65)">${body}${path(d.svg.body,'#42202b55')}</g>
     <g filter="url(#round)">${body}</g>
     <g filter="url(#round)">${path(d.svg.blobs,top)}${raisedAccent ? accent : ''}</g>
-    ${path(d.svg.lines,line)}${raisedAccent ? '' : accent}`;
+    ${path(d.svg.lines,line)}${path(d.svg.blush,raw ? line : d.colors[4])}${raisedAccent ? '' : accent}`;
 }
 function plate(d) {
   const [x,y,r,b] = d.bbox;
@@ -199,8 +199,8 @@ function plate(d) {
     <svg aria-hidden="true" viewBox="${box}" style="filter:drop-shadow(1px 7px 4px #68314128)">${bead(d)}</svg></div>`;
 }
 function swatches(d, labels=false) {
-  const names = ['Filament','Lines','Raised',d.accent?.label || 'Seeds'];
-  return d.colors.map((color,i) => i && !d.svg[['body','lines','blobs',d.accent ? 'accent' : 'seeds'][i]] ? '' :
+  const names = ['Filament','Lines','Raised',d.accent?.label || 'Seeds','Blush'];
+  return d.colors.map((color,i) => i && !d.svg[['body','lines','blobs',d.accent ? 'accent' : 'seeds','blush'][i]] ? '' :
     `<span><i style="background:${color}" title="${names[i]} ${color}"></i>${labels?names[i]:''}</span>`).join('');
 }
 __VIEWER__
