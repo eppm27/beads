@@ -613,6 +613,38 @@ def rounded_extrude(cs, H, R, z=0.0, bottom=True, relief=False):
     return model
 
 
+# Optional prototype. Z is measured inward from the rear rim.
+SNAP_DEPTH = 2.8
+SNAP_BASE = .8
+
+
+def snap_socket(r, depth):
+    """Rear lead-in, throat and annular groove below the NFC pocket."""
+    profile = [(r+.32, -.02), (r, .4), (r, 1.4), (r+.4, 1.8),
+               (r+.4, 2.2), (r, 2.6), (r, depth)]
+    return turned(profile)
+
+
+def turned(profile):
+    solid = Manifold()
+    for (r0, z0), (r1, z1) in zip(profile, profile[1:]):
+        solid += Manifold.cylinder(z1-z0, r0, r1, SEG).translate((0, 0, z0))
+    return solid
+
+
+def snap_cover(outline, r):
+    """Four independent tapered catches. Print on the outer face, catches up."""
+    base = extrude(outline, SNAP_BASE)
+    profile = [(r-.1, -.04), (r-.2, .4), (r-.2, 1.6),
+               (r+.12, 2), (r+.12, 2.2), (r-.22, 2.6)]
+    sleeve = turned(profile) - extrude(circle(r-1), 3, -.1)
+    # Short arcs bend more freely than a complete tube.
+    for angle in (0, 90, 180, 270):
+        tab = sleeve ^ extrude(rect(0, -1.15, r+1, 1.15), 3, -.1)
+        base += tab.rotate((0, 0, angle)).translate((0, 0, SNAP_BASE))
+    return base
+
+
 def build(key, style, p):
     L = p.layer
     pocket_r = p.tag_d / 2 + p.clear
@@ -645,10 +677,17 @@ def build(key, style, p):
         chan_top = bottom + p.cord_d * 1.35 / 2 + p.cord_d / 2
         H = snap(chan_top + eng + 0.8, L)
 
-    body = rounded_extrude(outline, H, p.round, bottom=not (style == "glue" and p.lid))
+    if style == "snap":
+        bottom += SNAP_DEPTH
+        H += SNAP_DEPTH
+        pocket_z = SNAP_DEPTH
+    flat_back = style == "snap" or (style == "glue" and p.lid)
+    body = rounded_extrude(outline, H, p.round, bottom=not flat_back)
     body -= cord_channel(p.cord_d, 80, bottom + p.cord_d / 2)
     if style == "pause":
         body -= extrude(circle(pocket_r), pocket_h, pocket_z)
+    elif style == "snap":
+        body -= snap_socket(pocket_r, SNAP_DEPTH + pocket_h)
     else:
         body -= extrude(circle(pocket_r), pocket_h + 0.01, -0.01)
     if not blobs.is_empty():
@@ -669,7 +708,7 @@ def build(key, style, p):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", nargs="+", default=None, choices=list(DESIGNS))
-    ap.add_argument("--styles", nargs="+", default=["glue", "pause"], choices=["glue", "pause"])
+    ap.add_argument("--styles", nargs="+", default=["glue", "pause"], choices=["glue", "pause", "snap"])
     ap.add_argument("--tag-d", type=float, nargs="+", default=[12, 10])
     ap.add_argument("--tag-t", type=float, default=0.5)
     ap.add_argument("--cord-d", type=float, default=2.8)
@@ -690,8 +729,11 @@ def main():
     ap.add_argument("--gallery")
     p = ap.parse_args()
 
+    if "snap" in p.styles and (p.wall < 1.5 or p.layer != .2 or p.clear != .25):
+        ap.error("Snap prototypes use --wall 1.5 or greater, --layer 0.2 and --clear 0.25")
     gallery, tags = [], list(p.tag_d)
     slim = not p.tiny and tags[0] == 10 and p.cord_d == 2
+    tested = set()
     for key in p.only or (TINY_KEEP if p.tiny else LIBRARY):
         meta = DESIGNS[key]
         entry = dict(key=key, title=(TINY_TITLE if p.tiny else {}).get(key, meta["title"]), idea=(TINY_IDEA if p.tiny else {}).get(key, meta["idea"]), colors=(TINY_PAINT if p.tiny else {}).get(key) or PAINT.get(key, meta["colors"]), sizes={})
@@ -718,13 +760,26 @@ def main():
                     lid = rounded_extrude(outline, lid_h, min(.4, lid_h), bottom=False)
                     lid_name = f"lib_{key}_lid_{tag_d:g}mm.stl"
                     write_stl(lid.mirror((1, 0, 0)), os.path.join(d, lid_name))
+                if style == "snap":
+                    lid_h = SNAP_BASE
+                    lid_name = f"lib_{key}_snap_lid_{tag_d:g}mm.stl"
+                    write_stl(snap_cover(outline, tag_d/2+p.clear), os.path.join(d, lid_name))
+                    if tag_d not in tested:
+                        r = tag_d/2+p.clear
+                        blank = circle(r+1.5)
+                        gauge = extrude(blank, 3.6) - snap_socket(r, 3.7)
+                        write_stl(gauge, os.path.join(d, f"test_ring_{tag_d:g}mm.stl"))
+                        write_stl(snap_cover(blank, r), os.path.join(d, f"test_lid_{tag_d:g}mm.stl"))
+                        tested.add(tag_d)
                 flag = "  <-- check" if i["thin"] > 1.0 or i["gaps"] > 1.0 or i["sharp"] > 0.05 or not i["fits"] else ""
                 extra = f"pause at Z {i['pause']:.1f}" if style == "pause" else ("bond lid to rim" if p.lid else "open back")
+                if style == "snap":
+                    extra = "snap prototype"
                 print(f"{name:28s} {i['size'][0]:5.1f} x {i['size'][1]:5.1f} x {i['H']:.1f} mm  {extra:19s} "
                       f"thin {i['thin']:.2f} gaps {i['gaps']:.2f} sharp {i['sharp']:.3f} fits {i['fits']}{flag}")
                 entry["sizes"].setdefault(f"{tag_d:g}", {})[style] = dict(w=i["size"][0], h=i["size"][1], t=i["H"],
                                                                           file=f"{style}/{name}", pause=i["pause"])
-                if style == "glue" and p.lid:
+                if style == "snap" or (style == "glue" and p.lid):
                     entry["sizes"][f"{tag_d:g}"][style]["lid"] = dict(
                         file=f"{style}/{lid_name}", t=round(lid_h, 3))
                 if p.tiny and key in TINY_DETAILS:

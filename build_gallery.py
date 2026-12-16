@@ -41,3 +41,10 @@ for font in ("fredoka", "nunito"):
     license_text = (root / "fonts" / f"{font}-LICENSE").read_text(encoding="utf8")
     html = html.replace("</head>", f"<!-- {license_text} -->\n</head>")
 (root / "bead_gallery.html").write_text(html, encoding="utf8")
+
+# Portable edition: previews work offline, STL links use the public repository.
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+base = 'https://raw.githubusercontent.com/eppm27/beads/polish-gallery/'
+shared = html.replace('href="stl_', f'href="{base}stl_')
+with ZipFile(root / 'Beadbox.zip', 'w') as archive:
+    archive.writestr(ZipInfo('Beadbox.html'), shared, compress_type=ZIP_DEFLATED)

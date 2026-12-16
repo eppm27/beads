@@ -6,11 +6,13 @@ Print a bracelet bead, tuck a round NFC tag inside and tap it with a phone to sh
 
 ## Start with the gallery
 
-[Download the repository](https://github.com/eppm27/beads/archive/refs/heads/main.zip), unzip it and open **[bead_gallery.html](bead_gallery.html)** in a browser. Keep the STL folders beside it so the download buttons work. No server or Python installation is needed.
+[Download the shareable gallery](https://raw.githubusercontent.com/eppm27/beads/polish-gallery/Beadbox.zip), unzip it and open **Beadbox.html** in a browser. Previews work offline. STL downloads use the public repository.
+
+For local STL files, [download the repository](https://github.com/eppm27/beads/archive/refs/heads/polish-gallery.zip), unzip it and open **[bead_gallery.html](bead_gallery.html)** in a browser. Keep the STL folders beside it so the download buttons work. No server or Python installation is needed.
 
 Choose a **tag diameter**, then select a bead to see its dimensions, paint colours and STL files. Hearts save favourites in your browser.
 
-Swipe, drag or use the arrow keys to rotate a bead. Switch between **Body + lid** and **Pause print** to inspect the print geometry. **Inside** shows an illustrative gold NFC tag and teal cord. These are separate parts you supply. The viewer embeds the models for offline use.
+Swipe, drag or use the arrow keys to rotate a bead. Switch between **Glue lid**, **Pause print** and **Snap · test** to inspect the print geometry. **Inside** shows an illustrative gold NFC tag and teal cord. These are separate parts you supply. The viewer embeds the models for offline use.
 
 | Collection | Tag | Designs | Separate body and lid | Pause during printing |
 | --- | --- | ---: | --- | --- |
@@ -21,11 +23,19 @@ Swipe, drag or use the arrow keys to rotate a bead. Switch between **Body + lid*
 
 **First print?** Test the bare tag with your phone before embedding it. Some phones struggle with 6 mm tags. For a two-piece bead, also test the tag through the dry-fitted lid before bonding.
 
+## Snap lid prototype
+
+[Fit test and assembly instructions](SNAP.md) · [Tiny snap parts](stl_tiny/snap) · [Slim snap parts](stl_slim/snap)
+
+![Snap lid and NFC tag](preview_snap.png)
+
+Print a test ring and lid before committing to a design. The thicker snap assembly may reduce NFC read reliability. These parts have not been physically tested.
+
 ## Assemble a body and lid
 
 ![Exploded view of the frog body, NFC tag and matching lid](preview_parts.png)
 
-1. In **Body + lid**, choose **Parts** for an exploded view. Download both STLs for the same design and tag diameter. The `_glue_` file is the body and the `_lid_` file is the cover. Use the updated flat-backed body.
+1. In **Glue lid**, choose **Parts** for an exploded view. Download both STLs for the same design and tag diameter. The `_glue_` file is the body and the `_lid_` file is the cover. Use the updated flat-backed body.
 2. Print the two parts separately as oriented, flat faces on the bed. Use 0.2 mm layers including the first layer. The lid is three layers (0.6 mm). Check that the pocket roof bridges cleanly and remove any loose strands.
 3. Write and test the tag. Leave its backing on if it fits. Place it loose in the round recess. Flip the lid left to right so the two bed-facing surfaces meet. Check that the lid sits flat without squeezing the tag, then test a scan through the lid with the intended phone.
 4. Remove the lid and apply a small amount of adhesive to the outer rim only, away from the tag and cord openings. Use an adhesive rated for the printed plastic that cures without light. Follow its full cure instructions before wearing. Avoid UV nail gel in the hidden joint. [Light and shadow curing](https://dymax.com/content/download/7228/file/65ec08e96ad5d742d2f7249b2e6f6cd7.pdf#page=18) and [skin contact with uncured gel](https://www.bad.org.uk/dermatologists-issue-warning-about-uk-artificial-nail-allergy-epidemic) are relevant here.

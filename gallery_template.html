@@ -115,7 +115,7 @@ nav a:first-child,nav a:hover{color:#ff96b4}
 .views,.versions{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .views button,.versions button{font-size:13px;padding:7px 9px;background:#ffffffb0;color:var(--ink);border-radius:22px}
 .views button[aria-pressed=true],.versions button[aria-pressed=true]{background:var(--ink);color:white}
-.versions{justify-content:flex-start;margin-bottom:12px}
+.versions{flex-wrap:wrap;justify-content:flex-start;margin-bottom:12px}
 .versions button{background:#f5ede9}
 .details{padding:16px 22px 9px}
 .details p,.sw{margin:10px 0}
@@ -144,7 +144,7 @@ nav a:first-child,nav a:hover{color:#ff96b4}
 <header class="wrap">
 <a class="logo" href="#"><svg width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true">
 <g fill="#ff769d"><circle id="petal" cy="-11" r="8.5"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/></g><circle r="7" fill="#ffdf69"/></svg>Beadbox</a>
-<nav><a href="#gallery">Gallery</a><a href="https://github.com/eppm27/beads#start-with-the-gallery">Print guide ↗</a></nav>
+<nav><a href="#gallery">Gallery</a><a href="https://github.com/eppm27/beads/tree/polish-gallery#start-with-the-gallery">Print guide ↗</a></nav>
 <button id="saved" class="pill" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><use href="#heartIcon"/></svg>Saved <span id="total">0</span></button>
 </header>
 <main>
@@ -228,19 +228,27 @@ function details(d) {
     <button class="close" aria-label="Close" autofocus>✕</button>
     <div class="details">
     <div class="versions" role="group" aria-label="Model preview">
-      <button data-model="glue">Body + lid</button><button data-model="pause">Pause print</button>
+      <button data-model="glue">Glue lid</button><button data-model="pause">Pause print</button><button data-model="snap">Snap · test</button>
     </div>
     <h2 id="name">${esc(d.title)}</h2>
 
     <div class="sw">${swatches(d,true)}</div>
     <p>For a ${tag} mm tag · Width × height × thickness</p>
-    <div class="lidFiles">
+    <div class="lidFiles glueFiles">
       <div class="download"><div>Body + 0.6 mm lid
         <small>${models.glue.w} × ${models.glue.h} × ${(models.glue.t+models.glue.lid.t).toFixed(1)} mm assembled</small></div>
         <a href="stl_${size}/${esc(models.glue.file)}" download aria-label="Download body STL">Body ↓</a>
         <a href="stl_${size}/${esc(models.glue.lid.file)}" download aria-label="Download lid STL">Lid ↓</a>
       </div>
       <p>Print both STL files flat. Flip the lid, test the tag in its pocket, then glue only the rim. Use adhesive that cures without light.</p>
+    </div>
+    <div class="lidFiles snapFiles" hidden>
+      <div class="download"><div>Snap prototype
+        <small>${models.snap.w} × ${models.snap.h} × ${(models.snap.t+models.snap.lid.t).toFixed(1)} mm assembled</small></div>
+        <a href="stl_${size}/${esc(models.snap.file)}" download>Body ↓</a>
+        <a href="stl_${size}/${esc(models.snap.lid.file)}" download>Lid ↓</a>
+      </div>
+      <p>Print the <a href="stl_${size}/snap/test_ring_${tag}mm.stl" download><u>test ring</u></a> and <a href="stl_${size}/snap/test_lid_${tag}mm.stl" download><u>test lid</u></a> first. Print tabs up. Check retention and NFC scanning before wearing. Fit is unverified.</p>
     </div>
     <div class="pauseFile" hidden>
       <div class="download"><div>Pause at ${(models.pause.pause+.1).toFixed(1)} mm

@@ -28,6 +28,17 @@
             "file": "glue/lib_clover_lid_6mm.stl",
             "t": 0.6
           }
+        },
+        "snap": {
+          "w": 14.4,
+          "h": 14.4,
+          "t": 8.4,
+          "file": "snap/lib_clover_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_clover_snap_lid_6mm.stl",
+            "t": 0.8
+          }
         }
       }
     },
@@ -106,6 +117,31 @@
               -0.693
             ]
           ]
+        },
+        "snap": {
+          "w": 12.0,
+          "h": 12.0,
+          "t": 8.4,
+          "file": "snap/lib_berry_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_berry_snap_lid_6mm.stl",
+            "t": 0.8
+          },
+          "detailBounds": [
+            [
+              -3.873,
+              -1.825,
+              -2.603,
+              -0.693
+            ],
+            [
+              2.603,
+              -1.825,
+              3.873,
+              -0.693
+            ]
+          ]
         }
       }
     },
@@ -156,6 +192,17 @@
             "file": "glue/lib_donut_lid_6mm.stl",
             "t": 0.6
           }
+        },
+        "snap": {
+          "w": 9.5,
+          "h": 9.5,
+          "t": 8.4,
+          "file": "snap/lib_donut_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_donut_snap_lid_6mm.stl",
+            "t": 0.8
+          }
         }
       }
     },
@@ -205,6 +252,17 @@
             "file": "glue/lib_frog_lid_6mm.stl",
             "t": 0.6
           }
+        },
+        "snap": {
+          "w": 12.6,
+          "h": 11.2,
+          "t": 8.4,
+          "file": "snap/lib_frog_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_frog_snap_lid_6mm.stl",
+            "t": 0.8
+          }
         }
       }
     },
@@ -247,6 +305,17 @@
           "lid": {
             "file": "glue/lib_ghost_lid_6mm.stl",
             "t": 0.6
+          }
+        },
+        "snap": {
+          "w": 12.7,
+          "h": 11.6,
+          "t": 8.4,
+          "file": "snap/lib_ghost_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_ghost_snap_lid_6mm.stl",
+            "t": 0.8
           }
         }
       }
@@ -292,6 +361,17 @@
           "lid": {
             "file": "glue/lib_penguin_lid_6mm.stl",
             "t": 0.6
+          }
+        },
+        "snap": {
+          "w": 12.2,
+          "h": 10.6,
+          "t": 8.4,
+          "file": "snap/lib_penguin_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_penguin_snap_lid_6mm.stl",
+            "t": 0.8
           }
         }
       }
@@ -356,6 +436,31 @@
           "lid": {
             "file": "glue/lib_daisy_lid_6mm.stl",
             "t": 0.6
+          },
+          "detailBounds": [
+            [
+              -5.717,
+              -0.672,
+              -4.196,
+              0.672
+            ],
+            [
+              4.196,
+              -0.672,
+              5.717,
+              0.672
+            ]
+          ]
+        },
+        "snap": {
+          "w": 14.9,
+          "h": 14.9,
+          "t": 8.4,
+          "file": "snap/lib_daisy_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_daisy_snap_lid_6mm.stl",
+            "t": 0.8
           },
           "detailBounds": [
             [
@@ -447,6 +552,31 @@
               0.387
             ]
           ]
+        },
+        "snap": {
+          "w": 13.2,
+          "h": 10.9,
+          "t": 8.4,
+          "file": "snap/lib_egg_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_egg_snap_lid_6mm.stl",
+            "t": 0.8
+          },
+          "detailBounds": [
+            [
+              -4.346,
+              -0.882,
+              -3.09,
+              0.387
+            ],
+            [
+              3.72,
+              -0.861,
+              5.009,
+              0.387
+            ]
+          ]
         }
       }
     },
@@ -508,6 +638,31 @@
           "lid": {
             "file": "glue/lib_rice_lid_6mm.stl",
             "t": 0.6
+          },
+          "detailBounds": [
+            [
+              -4.109,
+              -0.939,
+              -2.492,
+              0.22
+            ],
+            [
+              2.492,
+              -0.939,
+              4.109,
+              0.22
+            ]
+          ]
+        },
+        "snap": {
+          "w": 13.5,
+          "h": 12.2,
+          "t": 8.4,
+          "file": "snap/lib_rice_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_rice_snap_lid_6mm.stl",
+            "t": 0.8
           },
           "detailBounds": [
             [
@@ -587,6 +742,25 @@
               -2.984
             ]
           ]
+        },
+        "snap": {
+          "w": 15.0,
+          "h": 13.8,
+          "t": 8.4,
+          "file": "snap/lib_shroom_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_shroom_snap_lid_6mm.stl",
+            "t": 0.8
+          },
+          "detailBounds": [
+            [
+              -2.631,
+              -7.565,
+              2.631,
+              -2.984
+            ]
+          ]
         }
       }
     },
@@ -635,6 +809,17 @@
             "file": "glue/lib_cat_lid_6mm.stl",
             "t": 0.6
           }
+        },
+        "snap": {
+          "w": 11.4,
+          "h": 11.2,
+          "t": 8.4,
+          "file": "snap/lib_cat_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_cat_snap_lid_6mm.stl",
+            "t": 0.8
+          }
         }
       }
     },
@@ -677,6 +862,17 @@
           "lid": {
             "file": "glue/lib_paw_lid_6mm.stl",
             "t": 0.6
+          }
+        },
+        "snap": {
+          "w": 15.9,
+          "h": 13.4,
+          "t": 8.4,
+          "file": "snap/lib_paw_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_paw_snap_lid_6mm.stl",
+            "t": 0.8
           }
         }
       }
@@ -721,6 +917,17 @@
             "file": "glue/lib_avocado_lid_6mm.stl",
             "t": 0.6
           }
+        },
+        "snap": {
+          "w": 10.4,
+          "h": 13.4,
+          "t": 8.4,
+          "file": "snap/lib_avocado_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_avocado_snap_lid_6mm.stl",
+            "t": 0.8
+          }
         }
       }
     },
@@ -763,6 +970,17 @@
           "lid": {
             "file": "glue/lib_heart_lid_6mm.stl",
             "t": 0.6
+          }
+        },
+        "snap": {
+          "w": 16.2,
+          "h": 15.7,
+          "t": 8.4,
+          "file": "snap/lib_heart_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_heart_snap_lid_6mm.stl",
+            "t": 0.8
           }
         }
       }
@@ -807,6 +1025,17 @@
             "file": "glue/lib_dumpling_lid_6mm.stl",
             "t": 0.6
           }
+        },
+        "snap": {
+          "w": 17.9,
+          "h": 11.9,
+          "t": 8.4,
+          "file": "snap/lib_dumpling_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_dumpling_snap_lid_6mm.stl",
+            "t": 0.8
+          }
         }
       }
     },
@@ -849,6 +1078,17 @@
           "lid": {
             "file": "glue/lib_bao_lid_6mm.stl",
             "t": 0.6
+          }
+        },
+        "snap": {
+          "w": 11.7,
+          "h": 10.5,
+          "t": 8.4,
+          "file": "snap/lib_bao_snap_6mm.stl",
+          "pause": 3.4,
+          "lid": {
+            "file": "snap/lib_bao_snap_lid_6mm.stl",
+            "t": 0.8
           }
         }
       }
