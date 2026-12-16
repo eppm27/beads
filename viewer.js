@@ -11,7 +11,7 @@ function components(tag, model, style) {
   const tiny = tag === 6;
   const pocketHeight = tiny ? .6 : .8;
   const channelBottom = style === 'pause' ? (tiny ? .8 : 1.2) : (tiny ? 1.6 : 2);
-  const cordZ = channelBottom + (tiny ? .9 : 1) + (style === "snap" ? 2.8 : 0);
+  const cordZ = channelBottom + (tiny ? .9 : 1);
   function cylinder(radius, length, transform) {
     const triangles = [];
     function point(i,z) {
@@ -33,10 +33,7 @@ function components(tag, model, style) {
 
 function renderer(canvas, mesh, model, bead, tag, style, lid) {
   // Turn the printed lid over about Y so its flat face meets the rear rim.
-  if(style==="snap"){
-    // Snap lids print outside-down with their four catches upright.
-    for(let i=2;i<lid.length;i+=3) lid[i]-=model.lid.t;
-  } else if(lid) for(let i=0;i<lid.length;i+=3){lid[i]*=-1;lid[i+2]*=-1;}
+  if(lid) for(let i=0;i<lid.length;i+=3){lid[i]*=-1;lid[i+2]*=-1;}
   const ctx = canvas.getContext('2d');
   const width=canvas.width, height=canvas.height;
   const image=ctx.createImageData(width,height), pixels=image.data;
@@ -131,7 +128,7 @@ function renderer(canvas, mesh, model, bead, tag, style, lid) {
     }
     layer(mesh,0,inside?86:255,gap);
     if(lid) layer(lid,0,inside?86:255,gap ? -gap : 0);
-    if(gap) layer(chip,4,255,style==="snap" ? -1.6 : 0);
+    if(gap) layer(chip,4,255);
     if(inside){
       depth.fill(-Infinity);
       layer(chip,4,255);
@@ -152,8 +149,7 @@ function mountViewer(bead, models, tag) {
     style=next;
     const hasLid=!!models[next].lid;
     modal.querySelector('[data-view=parts]').hidden=!hasLid;
-    modal.querySelector('.glueFiles').hidden=next!=='glue';
-    modal.querySelector('.snapFiles').hidden=next!=='snap';
+    modal.querySelector('.lidFiles').hidden=!hasLid;
     modal.querySelector('.pauseFile').hidden=hasLid;
     if(parts && !hasLid) view('front');
     for(const b of modal.querySelectorAll('[data-model]')) b.setAttribute('aria-pressed',b.dataset.model===style);

@@ -228,27 +228,19 @@ function details(d) {
     <button class="close" aria-label="Close" autofocus>✕</button>
     <div class="details">
     <div class="versions" role="group" aria-label="Model preview">
-      <button data-model="glue">Glue lid</button><button data-model="pause">Pause print</button><button data-model="snap">Snap · test</button>
+      <button data-model="glue">Glue lid</button><button data-model="pause">Pause print</button>
     </div>
     <h2 id="name">${esc(d.title)}</h2>
 
     <div class="sw">${swatches(d,true)}</div>
     <p>For a ${tag} mm tag · Width × height × thickness</p>
-    <div class="lidFiles glueFiles">
+    <div class="lidFiles">
       <div class="download"><div>Body + 0.6 mm lid
         <small>${models.glue.w} × ${models.glue.h} × ${(models.glue.t+models.glue.lid.t).toFixed(1)} mm assembled</small></div>
         <a href="stl_${size}/${esc(models.glue.file)}" download aria-label="Download body STL">Body ↓</a>
         <a href="stl_${size}/${esc(models.glue.lid.file)}" download aria-label="Download lid STL">Lid ↓</a>
       </div>
       <p>Print both STL files flat. Flip the lid, test the tag in its pocket, then glue only the rim. Use adhesive that cures without light.</p>
-    </div>
-    <div class="lidFiles snapFiles" hidden>
-      <div class="download"><div>Snap prototype
-        <small>${models.snap.w} × ${models.snap.h} × ${(models.snap.t+models.snap.lid.t).toFixed(1)} mm assembled</small></div>
-        <a href="stl_${size}/${esc(models.snap.file)}" download>Body ↓</a>
-        <a href="stl_${size}/${esc(models.snap.lid.file)}" download>Lid ↓</a>
-      </div>
-      <p>Print the <a href="stl_${size}/snap/test_ring_${tag}mm.stl" download><u>test ring</u></a> and <a href="stl_${size}/snap/test_lid_${tag}mm.stl" download><u>test lid</u></a> first. Print tabs up. Check retention and NFC scanning before wearing. Fit is unverified.</p>
     </div>
     <div class="pauseFile" hidden>
       <div class="download"><div>Pause at ${(models.pause.pause+.1).toFixed(1)} mm

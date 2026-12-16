@@ -12,7 +12,7 @@ For local STL files, [download the repository](https://github.com/eppm27/beads/a
 
 Choose a **tag diameter**, then select a bead to see its dimensions, paint colours and STL files. Hearts save favourites in your browser.
 
-Swipe, drag or use the arrow keys to rotate a bead. Switch between **Glue lid**, **Pause print** and **Snap · test** to inspect the print geometry. **Inside** shows an illustrative gold NFC tag and teal cord. These are separate parts you supply. The viewer embeds the models for offline use.
+Swipe, drag or use the arrow keys to rotate a bead. Switch between **Glue lid** and **Pause print** to inspect the print geometry. **Inside** shows an illustrative gold NFC tag and teal cord. These are separate parts you supply. The viewer embeds the models for offline use.
 
 | Collection | Tag | Designs | Separate body and lid | Pause during printing |
 | --- | --- | ---: | --- | --- |
@@ -21,17 +21,9 @@ Swipe, drag or use the arrow keys to rotate a bead. Switch between **Glue lid**,
 
 [View all 24 designs side by side](preview_collection.png)
 
-**Cord channels** are circular across all three gallery versions. Tiny uses a 1.8 mm diameter and Slim uses 2.0 mm. Print one sample first and check the cord slides through. A horizontal hole may sag slightly at the top.
+**Cord channels** are circular across both gallery versions. Tiny uses a 1.8 mm diameter and Slim uses 2.0 mm. Print one sample first and check the cord slides through. A horizontal hole may sag slightly at the top.
 
 **First print?** Test the bare tag with your phone before embedding it. Some phones struggle with 6 mm tags. For a two-piece bead, also test the tag through the dry-fitted lid before bonding.
-
-## Snap lid prototype
-
-[Fit test and assembly instructions](SNAP.md) · [Tiny snap parts](stl_tiny/snap) · [Slim snap parts](stl_slim/snap)
-
-![Snap lid and NFC tag](preview_snap.png)
-
-Print a test ring and lid before committing to a design. The thicker snap assembly may reduce NFC read reliability. These parts have not been physically tested.
 
 ## Assemble a body and lid
 
