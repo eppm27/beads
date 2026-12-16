@@ -62,6 +62,9 @@ dialog::backdrop{background:#27152380}
 .sw i{vertical-align:middle;margin-right:6px}
 .download{border-top:1px solid var(--line);padding:14px 0;gap:10px}
 .download small{display:block;color:var(--soft)}
+.lidFiles .download{display:grid;grid-template-columns:1fr auto auto}
+@media(max-width:420px){.lidFiles .download{grid-template-columns:1fr 1fr;text-align:center}.lidFiles .download div{grid-column:1/-1;text-align:left}}
+.lidFiles .download div{margin-right:auto}.lidFiles .download a{padding:9px 12px}
 .download a{border-radius:25px;background:var(--ink);color:white;padding:10px 16px}
 .download a:hover{background:var(--accent)}
 #empty{padding:32px;text-align:center}
@@ -109,8 +112,8 @@ nav a:first-child,nav a:hover{color:#ff96b4}
 .viewer canvas:active{cursor:grabbing}
 .viewer canvas:focus-visible{outline-offset:-4px}
 .hint{font-size:13px;font-weight:800;display:block;margin-bottom:7px}
-.views,.versions{display:flex;justify-content:center;gap:4px}
-.views button,.versions button{font-size:13px;padding:7px 11px;background:#ffffffb0;color:var(--ink);border-radius:22px}
+.views,.versions{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.views button,.versions button{font-size:13px;padding:7px 9px;background:#ffffffb0;color:var(--ink);border-radius:22px}
 .views button[aria-pressed=true],.versions button[aria-pressed=true]{background:var(--ink);color:white}
 .versions{justify-content:flex-start;margin-bottom:12px}
 .versions button{background:#f5ede9}
@@ -219,24 +222,32 @@ function details(d) {
       <canvas width="840" height="580" tabindex="0" aria-label="${esc(d.title)} 3D preview. Drag or use arrow keys to rotate."></canvas>
       <span class="hint" aria-live="polite">Swipe or drag to rotate</span>
       <div class="views" role="group" aria-label="Camera view">
-        ${['Front','Side','Back','Inside'].map(v=>`<button data-view="${v.toLowerCase()}" aria-pressed="false">${v}</button>`).join('')}
+        ${['Front','Side','Back','Inside','Parts'].map(v=>`<button data-view="${v.toLowerCase()}" aria-pressed="false">${v}</button>`).join('')}
       </div>
     </div>
     <button class="close" aria-label="Close" autofocus>✕</button>
     <div class="details">
     <div class="versions" role="group" aria-label="Model preview">
-      <button data-model="glue">Glue-in</button><button data-model="pause">Sealed</button>
+      <button data-model="glue">Body + lid</button><button data-model="pause">Pause print</button>
     </div>
     <h2 id="name">${esc(d.title)}</h2>
 
     <div class="sw">${swatches(d,true)}</div>
     <p>For a ${tag} mm tag · Width × height × thickness</p>
-    ${['glue','pause'].map(key => {
-      const m = models[key];
-      return `<div class="download"><div>${key==='glue'?'Glue-in':'Pause at '+(m.pause+.1).toFixed(1)+' mm'}
-        <small>${m.w} × ${m.h} × ${m.t} mm</small></div>
-        <a href="stl_${size}/${esc(m.file)}" download aria-label="Download ${key} STL">STL ↓</a></div>`;
-    }).join('')}</div>`;
+    <div class="lidFiles">
+      <div class="download"><div>Body + 0.6 mm lid
+        <small>${models.glue.w} × ${models.glue.h} × ${(models.glue.t+models.glue.lid.t).toFixed(1)} mm assembled</small></div>
+        <a href="stl_${size}/${esc(models.glue.file)}" download aria-label="Download body STL">Body ↓</a>
+        <a href="stl_${size}/${esc(models.glue.lid.file)}" download aria-label="Download lid STL">Lid ↓</a>
+      </div>
+      <p>Print both STL files flat. Flip the lid, test the tag in its pocket, then glue only the rim. Use adhesive that cures without light.</p>
+    </div>
+    <div class="pauseFile" hidden>
+      <div class="download"><div>Pause at ${(models.pause.pause+.1).toFixed(1)} mm
+        <small>${models.pause.w} × ${models.pause.h} × ${models.pause.t} mm</small></div>
+        <a href="stl_${size}/${esc(models.pause.file)}" download aria-label="Download pause STL">STL ↓</a>
+      </div>
+    </div></div>`;
   modal.querySelector('.close').onclick = () => modal.close();
   modal.showModal();
   modal.scrollTop=0;

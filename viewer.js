@@ -31,7 +31,9 @@ function components(tag, model, style) {
   ];
 }
 
-function renderer(canvas, mesh, model, bead, tag, style) {
+function renderer(canvas, mesh, model, bead, tag, style, lid) {
+  // Turn the printed lid over about Y so its flat face meets the rear rim.
+  if(lid) for(let i=0;i<lid.length;i+=3){lid[i]*=-1;lid[i+2]*=-1;}
   const ctx = canvas.getContext('2d');
   const width=canvas.width, height=canvas.height;
   const image=ctx.createImageData(width,height), pixels=image.data;
@@ -53,15 +55,17 @@ function renderer(canvas, mesh, model, bead, tag, style) {
   for(let i=0;i<mesh.length;i+=3){
     radius=Math.max(radius,Math.hypot(mesh[i]-centre[0],mesh[i+1]-centre[1],mesh[i+2]-centre[2]));
   }
-  const scale=Math.min(width,height)*.444/radius;
-  const projected=new Float32Array(Math.max(mesh.length,chip.length,cord.length));
-  return function draw(yaw,pitch,inside) {
+  const baseScale=Math.min(width,height)*.444/radius;
+  const projected=new Float32Array(Math.max(mesh.length,chip.length,cord.length,lid?.length||0));
+  return function draw(yaw,pitch,inside,parts) {
+    const gap=parts && lid ? radius*.87 : 0;
+    const scale=gap ? baseScale*.66 : baseScale;
     const s=Math.sin(yaw), c=Math.cos(yaw), u=Math.sin(pitch), v=Math.cos(pitch);
     pixels.fill(0);
     depth.fill(-Infinity);
-    function layer(points, material, alpha) {
+    function layer(points, material, alpha, dz=0) {
       for(let i=0;i<points.length;i+=3){
-        const x=points[i]-centre[0],y=points[i+1]-centre[1],z=points[i+2]-centre[2];
+        const x=points[i]-centre[0],y=points[i+1]-centre[1],z=points[i+2]-centre[2]+dz;
         const rear=c*z-s*x;
         projected[i]=width/2+scale*(c*x+s*z);
         projected[i+1]=height/2-scale*(v*y-u*rear);
@@ -83,7 +87,7 @@ function renderer(canvas, mesh, model, bead, tag, style) {
           const lo=Math.min(points[i+2],points[i+5],points[i+8]);
           const hi=Math.max(points[i+2],points[i+5],points[i+8]);
           // Darken the recessed pocket and through-hole where less light reaches.
-          if(style==='glue' && Math.abs(hi-model.pause)<.002 && lo<=model.pause+.002) shade*=.77;
+          if(points===mesh && style==='glue' && Math.abs(hi-model.pause)<.002 && lo<=model.pause+.002) shade*=.77;
           if(lo>.7 && hi<face-.65) shade*=.72;
           if(Math.abs(lo-floor)<.002 && hi<=model.t+.01){
             index=bead.svg.seeds && points[i+1]<-1.65 ? 3 : 1;
@@ -122,7 +126,9 @@ function renderer(canvas, mesh, model, bead, tag, style) {
         }
       }
     }
-    layer(mesh,0,inside?86:255);
+    layer(mesh,0,inside?86:255,gap);
+    if(lid) layer(lid,0,inside?86:255,gap ? -gap : 0);
+    if(gap) layer(chip,4,255);
     if(inside){
       depth.fill(-Infinity);
       layer(chip,4,255);
@@ -134,18 +140,24 @@ function renderer(canvas, mesh, model, bead, tag, style) {
 
 function mountViewer(bead, models, tag) {
   const canvas=modal.querySelector('canvas'), hint=modal.querySelector('.hint');
-  let yaw=-.34,pitch=.32,inside=false,drag=null,draw,frame,style;
+  let yaw=-.34,pitch=.32,inside=false,parts=false,drag=null,draw,frame,style;
   const schedule=()=>{
     if(frame || !draw) return;
-    frame=requestAnimationFrame(()=>{frame=0;draw(yaw,pitch,inside);});
+    frame=requestAnimationFrame(()=>{frame=0;draw(yaw,pitch,inside,parts);});
   };
   async function select(next) {
     style=next;
+    const hasLid=!!models[next].lid;
+    modal.querySelector('[data-view=parts]').hidden=!hasLid;
+    modal.querySelector('.lidFiles').hidden=!hasLid;
+    modal.querySelector('.pauseFile').hidden=hasLid;
+    if(parts && !hasLid) view('front');
     for(const b of modal.querySelectorAll('[data-model]')) b.setAttribute('aria-pressed',b.dataset.model===style);
     try{
       const mesh=await unpackMesh(models[next]);
+      const lid=hasLid ? await unpackMesh(models[next].lid) : null;
       if(next!==style || !canvas.isConnected) return;
-      draw=renderer(canvas,mesh,models[next],bead,tag,next);
+      draw=renderer(canvas,mesh,models[next],bead,tag,next,lid);
       schedule();
       canvas.dataset.model=next;
     }catch(error){
@@ -155,17 +167,22 @@ function mountViewer(bead, models, tag) {
   }
   for(const b of modal.querySelectorAll('[data-model]')) b.onclick=()=>select(b.dataset.model);
   function view(mode){
+    parts=mode==='parts';
     inside=mode==='inside';
     yaw=mode==='back'?Math.PI-.22:mode==='side'?Math.PI/2:inside?-.55:0;
     pitch=inside ? .94 : mode==='back' ? -.16 : 0;
     hint.textContent=inside?'Gold · NFC tag    /    Teal · cord (illustration)':'Swipe or drag to rotate';
+    if(parts){
+      yaw=-1.08;pitch=.22;
+      hint.textContent='Body · NFC tag · lid';
+    }
     for(const b of modal.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed',b.dataset.view===mode);
     schedule();
   }
   for(const b of modal.querySelectorAll('[data-view]')) b.onclick=()=>view(b.dataset.view);
   function rotate(dx,dy){
     yaw+=dx;pitch+=dy;
-    if(!inside) for(const b of modal.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed','false');
+    if(!inside && !parts) for(const b of modal.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed','false');
     schedule();
   }
   canvas.onpointerdown=e=>{

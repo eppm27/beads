@@ -10,16 +10,27 @@ Print a bracelet bead, tuck a round NFC tag inside and tap it with a phone to sh
 
 Choose a **tag diameter**, then select a bead to see its dimensions, paint colours and STL files. Hearts save favourites in your browser.
 
-Swipe, drag or use the arrow keys to rotate a bead. Switch between **Glue-in** and **Sealed** to inspect the print geometry. **Inside** shows an illustrative gold NFC tag and teal cord. These are separate parts you supply. The viewer embeds the models for offline use.
+Swipe, drag or use the arrow keys to rotate a bead. Switch between **Body + lid** and **Pause print** to inspect the print geometry. **Inside** shows an illustrative gold NFC tag and teal cord. These are separate parts you supply. The viewer embeds the models for offline use.
 
-| Collection | Tag | Designs | Glue in after printing | Pause during printing |
+| Collection | Tag | Designs | Separate body and lid | Pause during printing |
 | --- | --- | ---: | --- | --- |
-| Tiny | 6 mm | 16 | [Glue-in files](stl_tiny/glue) | [Pause files](stl_tiny/pause) |
-| Slim | 10 mm | 8 | [Glue-in files](stl_slim/glue) | [Pause files](stl_slim/pause) |
+| Tiny | 6 mm | 16 | [Bodies and lids](stl_tiny/glue) | [Pause files](stl_tiny/pause) |
+| Slim | 10 mm | 8 | [Bodies and lids](stl_slim/glue) | [Pause files](stl_slim/pause) |
 
 [View all 24 designs side by side](preview_collection.png)
 
-**First print?** Test the bare tag with your phone before embedding it. Some phones struggle with 6 mm tags. The glue-in version lets you finish the print before fitting the tag.
+**First print?** Test the bare tag with your phone before embedding it. Some phones struggle with 6 mm tags. For a two-piece bead, also test the tag through the dry-fitted lid before bonding.
+
+## Assemble a body and lid
+
+![Exploded view of the frog body, NFC tag and matching lid](preview_parts.png)
+
+1. In **Body + lid**, choose **Parts** for an exploded view. Download both STLs for the same design and tag diameter. The `_glue_` file is the body and the `_lid_` file is the cover. Use the updated flat-backed body.
+2. Print the two parts separately as oriented, flat faces on the bed. Use 0.2 mm layers including the first layer. The lid is three layers (0.6 mm). Check that the pocket roof bridges cleanly and remove any loose strands.
+3. Write and test the tag. Leave its backing on if it fits. Place it loose in the round recess. Flip the lid left to right so the two bed-facing surfaces meet. Check that the lid sits flat without squeezing the tag, then test a scan through the lid with the intended phone.
+4. Remove the lid and apply a small amount of adhesive to the outer rim only, away from the tag and cord openings. Use an adhesive rated for the printed plastic that cures without light. Follow its full cure instructions before wearing. Avoid UV nail gel in the hidden joint. [Light and shadow curing](https://dymax.com/content/download/7228/file/65ec08e96ad5d742d2f7249b2e6f6cd7.pdf#page=18) and [skin contact with uncured gel](https://www.bad.org.uk/dermatologists-issue-warning-about-uk-artificial-nail-allergy-epidemic) are relevant here.
+
+The tables below include the 0.6 mm lid in assembled dimensions, excluding adhesive. The pause versions use no lid.
 
 ## Tiny beads for a 6 mm tag
 
@@ -27,30 +38,30 @@ Swipe, drag or use the arrow keys to rotate a bead. Switch between **Glue-in** a
 
 These 16 designs pair rounded outlines with sleepy eyes, rosy cheeks and small painted details. Use a fine paint pen for the engraved faces.
 
-| Design | Pause version (W × H × T, mm) | Glue-in version (mm) |
+| Design | Pause version (W × H × T, mm) | Body + lid (mm) |
 |---|---|---|
-| Iced donut | 8.9 × 8.9 × 5.6 | 9.5 × 9.5 × 5.6 |
-| Little ghost | 11.9 × 10.9 × 5.6 | 12.7 × 11.6 × 5.6 |
-| Strawberry (raised leafy cap across the top) | 11.2 × 11.3 × 5.6 | 12.0 × 12.0 × 5.6 |
-| Round penguin | 11.4 × 9.9 × 5.6 | 12.2 × 10.6 × 5.6 |
-| Pond frog | 11.8 × 10.5 × 5.6 | 12.6 × 11.2 × 5.6 |
-| Paw (four oval toes and a raised pad) | 14.9 × 12.6 × 5.6 | 15.9 × 13.4 × 5.6 |
-| Avocado (raised flesh, heart-shaped pit) | 9.8 × 12.5 × 5.6 | 10.4 × 13.4 × 5.6 |
-| Fried egg (wavy white, raised yolk) | 12.4 × 10.2 × 5.6 | 13.2 × 10.9 × 5.6 |
-| Daisy (8 long petals, raised centre) | 13.9 × 13.9 × 5.6 | 14.9 × 14.9 × 5.6 |
-| Mushroom (raised spots + raised white stem) | 14.0 × 12.9 × 5.6 | 15.0 × 13.8 × 5.6 |
-| Black cat (smooth head, yellow eyes) | 10.7 × 10.5 × 5.6 | 11.4 × 11.2 × 5.6 |
-| Onigiri (two eyes, raised nori) | 12.7 × 11.5 × 5.6 | 13.5 × 12.2 × 5.6 |
-| Four-leaf clover (smiling centre and rosy cheeks) | 13.5 × 13.5 × 5.6 | 14.4 × 14.4 × 5.6 |
-| Sweetheart (wink and raised cheeks) | 15.2 × 14.7 × 5.6 | 16.2 × 15.7 × 5.6 |
-| Dumpling | 16.7 × 11.2 × 5.6 | 17.9 × 11.9 × 5.6 |
-| Sleepy bao | 11.0 × 9.8 × 5.6 | 11.7 × 10.5 × 5.6 |
+| Iced donut | 8.9 × 8.9 × 5.6 | 9.5 × 9.5 × 6.2 |
+| Little ghost | 11.9 × 10.9 × 5.6 | 12.7 × 11.6 × 6.2 |
+| Strawberry (raised leafy cap across the top) | 11.2 × 11.3 × 5.6 | 12.0 × 12.0 × 6.2 |
+| Round penguin | 11.4 × 9.9 × 5.6 | 12.2 × 10.6 × 6.2 |
+| Pond frog | 11.8 × 10.5 × 5.6 | 12.6 × 11.2 × 6.2 |
+| Paw (four oval toes and a raised pad) | 14.9 × 12.6 × 5.6 | 15.9 × 13.4 × 6.2 |
+| Avocado (raised flesh, heart-shaped pit) | 9.8 × 12.5 × 5.6 | 10.4 × 13.4 × 6.2 |
+| Fried egg (wavy white, raised yolk) | 12.4 × 10.2 × 5.6 | 13.2 × 10.9 × 6.2 |
+| Daisy (8 long petals, raised centre) | 13.9 × 13.9 × 5.6 | 14.9 × 14.9 × 6.2 |
+| Mushroom (raised spots + raised white stem) | 14.0 × 12.9 × 5.6 | 15.0 × 13.8 × 6.2 |
+| Black cat (smooth head, yellow eyes) | 10.7 × 10.5 × 5.6 | 11.4 × 11.2 × 6.2 |
+| Onigiri (two eyes, raised nori) | 12.7 × 11.5 × 5.6 | 13.5 × 12.2 × 6.2 |
+| Four-leaf clover (smiling centre and rosy cheeks) | 13.5 × 13.5 × 5.6 | 14.4 × 14.4 × 6.2 |
+| Sweetheart (wink and raised cheeks) | 15.2 × 14.7 × 5.6 | 16.2 × 15.7 × 6.2 |
+| Dumpling | 16.7 × 11.2 × 5.6 | 17.9 × 11.9 × 6.2 |
+| Sleepy bao | 11.0 × 9.8 × 5.6 | 11.7 × 10.5 × 6.2 |
 
 - **Tag:** 6 mm round NTAG213, up to about 0.45 mm thick. These only read when the phone almost touches the exact NFC spot (top back on iPhone, varies on Android), and some phones can't read them at all. Tap-test a bare tag on your phone and a friend's **before** buying a pack.
 - **Cord hole:** 1.8 mm, fits embroidery floss or 0.8 mm stretch cord. Not 1 mm cord.
 - **Details:** engraved 0.4 mm deep, raised 0.6 mm, edges rounded 0.6 mm. Print at 0.2 mm layers or finer with the standard 0.4 mm nozzle; a paint pen with a fine tip works best.
-- **Pause version:** in Cura, *Pause at height* at **4.3 mm** (pocket ends at 4.2). The glue-in version needs no pause.
-- Regenerate with: `python library_beads.py --tiny --tag-d 6 --tag-t 0.4 --cord-d 1.8 --round 0.6 --min-r 0.8 --stroke 0.8 --engrave 0.4 --raised 0.6 --bottom 0.8 --mid 0.6 --styles pause --wall 1.2 --out stl_tiny` (and `--styles glue --wall 1.5`).
+- **Pause version:** in Cura, *Pause at height* at **4.3 mm** (pocket ends at 4.2). The two-piece version needs no pause.
+- Regenerate with: `python library_beads.py --tiny --tag-d 6 --tag-t 0.4 --cord-d 1.8 --round 0.6 --min-r 0.8 --stroke 0.8 --engrave 0.4 --raised 0.6 --bottom 0.8 --mid 0.6 --styles pause --wall 1.2 --out stl_tiny` (and `--styles glue --wall 1.5 --lid`).
 
 ## Slim beads for a 10 mm tag
 
@@ -58,21 +69,21 @@ These 16 designs pair rounded outlines with sleepy eyes, rosy cheeks and small p
 
 `stl_slim/pause/` and `stl_slim/glue/`. Eight rounded designs, made as small as a 10 mm tag allows, for a friendship bracelet. The gallery page `bead_gallery.html` shows these.
 
-| Design | Pause version (W × H × T, mm) | Glue-in version (mm) |
+| Design | Pause version (W × H × T, mm) | Body + lid (mm) |
 |---|---|---|
-| Sprinkle donut | 12.9 × 12.9 × 7.0 | 13.5 × 13.5 × 6.6 |
-| Sleepy capybara | 14.7 × 17.5 × 7.0 | 15.4 × 18.3 × 6.6 |
-| Shy ghost | 18.1 × 15.9 × 7.0 | 19.0 × 16.7 × 6.6 |
-| Strawberry | 16.3 × 16.4 × 7.0 | 17.1 × 17.2 × 6.6 |
-| Round penguin | 16.6 × 14.4 × 7.0 | 17.4 × 15.1 × 6.6 |
-| Pond frog | 17.1 × 15.2 × 7.0 | 17.9 × 15.9 × 6.6 |
-| Sleepy bao | 16.5 × 13.9 × 7.0 | 17.2 × 14.6 × 6.6 |
-| Sleepy cloud | 19.1 × 14.0 × 7.0 | 20.0 × 14.6 × 6.6 |
+| Sprinkle donut | 12.9 × 12.9 × 7.0 | 13.5 × 13.5 × 7.2 |
+| Sleepy capybara | 14.7 × 17.5 × 7.0 | 15.4 × 18.3 × 7.2 |
+| Shy ghost | 18.1 × 15.9 × 7.0 | 19.0 × 16.7 × 7.2 |
+| Strawberry | 16.3 × 16.4 × 7.0 | 17.1 × 17.2 × 7.2 |
+| Round penguin | 16.6 × 14.4 × 7.0 | 17.4 × 15.1 × 7.2 |
+| Pond frog | 17.1 × 15.2 × 7.0 | 17.9 × 15.9 × 7.2 |
+| Sleepy bao | 16.5 × 13.9 × 7.0 | 17.2 × 14.6 × 7.2 |
+| Sleepy cloud | 19.1 × 14.0 × 7.0 | 20.0 × 14.6 × 7.2 |
 
 - **What changed from the regular library edition:** side walls are 1.2 mm (1.5 mm on the glue-in version, so the rim around the back recess stays strong), the cord hole is 2.0 mm (fits about 1 mm stretch cord or embroidery floss), the edge rounding is 0.8 mm, and the engraved lines are 0.9 mm wide.
 - **Pause version:** in Cura, *Pause at height* at **5.3 mm**. The tag pocket ends at 5.2. Check the preview.
-- **Glue-in version:** no pause. Glue the tag into the back recess and seal it. Tap the back with the phone.
-- Regenerate with: `python library_beads.py --tag-d 10 --styles pause --wall 1.2 --cord-d 2.0 --round 0.8 --stroke 0.9 --out stl_slim`, and for glue `--styles glue --wall 1.5`.
+- **Body + lid:** place the tag in the recess, bond the lid around the rim and tap the back.
+- Regenerate with: `python library_beads.py --tag-d 10 --styles pause --wall 1.2 --cord-d 2.0 --round 0.8 --stroke 0.9 --out stl_slim`, and for glue `--styles glue --wall 1.5 --lid`.
 
 ## Library edition (regular size)
 

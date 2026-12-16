@@ -15,8 +15,8 @@ Safety / comfort:
   * raised blobs have rounded tops.
 
 Two ways to fit the NFC tag:
-  glue   - no pause. A round recess on the BACK of the bead. Glue the tag in after
-           printing and cover it with a drop of UV resin, clear nail polish or a sticker.
+  glue   - no pause. With --lid, print a flat-backed body and matching lid.
+           Put the tag in the recess and bond only the rim to the lid.
            Tap the back of the bead with the phone.
   pause  - tag sealed inside. In Cura: Extensions > Post Processing > Modify G-Code >
            Add a script > Pause at height (ask the facilitator first).
@@ -549,7 +549,7 @@ PAINT = {  # suggested filament, line paint, blob paint
 
 
 # ------------------------------------------------------------------ builder
-def rounded_extrude(cs, H, R, z=0.0, bottom=True):
+def rounded_extrude(cs, H, R, z=0.0, bottom=True, relief=False):
     """Loft nested outlines around a quarter circle, independently of slicer layers."""
     if R <= 0:
         return extrude(cs, H, z)
@@ -589,7 +589,7 @@ def rounded_extrude(cs, H, R, z=0.0, bottom=True):
         angle = i * math.pi / (2 * steps)
         # Relief details are softened at 0.5 mm. Limit the horizontal
         # radius so even narrow details retain their full height.
-        radius = R if bottom else min(R, 0.45)
+        radius = min(R, 0.45) if relief else R
         inset = radius * (1 - math.cos(angle))
         inner = cs.offset(-inset, JoinType.Round, quality=SEG).simplify(0.002).to_polygons()
         if not inner:
@@ -645,14 +645,14 @@ def build(key, style, p):
         chan_top = bottom + p.cord_d * 1.35 / 2 + p.cord_d / 2
         H = snap(chan_top + eng + 0.8, L)
 
-    body = rounded_extrude(outline, H, p.round)
+    body = rounded_extrude(outline, H, p.round, bottom=not (style == "glue" and p.lid))
     body -= cord_channel(p.cord_d, 80, bottom + p.cord_d / 2)
     if style == "pause":
         body -= extrude(circle(pocket_r), pocket_h, pocket_z)
     else:
         body -= extrude(circle(pocket_r), pocket_h + 0.01, -0.01)
     if not blobs.is_empty():
-        body += rounded_extrude(blobs, raise_, raise_, z=H, bottom=False)
+        body += rounded_extrude(blobs, raise_, raise_, z=H, bottom=False, relief=True)
     body -= extrude(lines, eng + raise_ + 1, H - eng)
 
     x0, y0, _, x1, y1, _ = body.bounding_box()
@@ -686,6 +686,7 @@ def main():
     ap.add_argument("--raised", type=float, default=0.8)
     ap.add_argument("--tiny", action="store_true", help="compact faces for very small beads")
     ap.add_argument("--out", default="stl_library")
+    ap.add_argument("--lid", action="store_true", help="Give glue bodies a flat back and export separate matching lids")
     ap.add_argument("--gallery")
     p = ap.parse_args()
 
@@ -710,12 +711,22 @@ def main():
                 os.makedirs(d, exist_ok=True)
                 name = f"lib_{key}_{style}_{tag_d:g}mm.stl"
                 write_stl(m, os.path.join(d, name))
+                if style == "glue" and p.lid:
+                    # The bed-facing side is the bonding face. Mirror in X so
+                    # turning it over about Y matches even asymmetric beads.
+                    lid_h = snap(.6, p.layer)
+                    lid = rounded_extrude(outline, lid_h, min(.4, lid_h), bottom=False)
+                    lid_name = f"lib_{key}_lid_{tag_d:g}mm.stl"
+                    write_stl(lid.mirror((1, 0, 0)), os.path.join(d, lid_name))
                 flag = "  <-- check" if i["thin"] > 1.0 or i["gaps"] > 1.0 or i["sharp"] > 0.05 or not i["fits"] else ""
-                extra = f"pause at Z {i['pause']:.1f}" if style == "pause" else "glue tag into back"
+                extra = f"pause at Z {i['pause']:.1f}" if style == "pause" else ("bond lid to rim" if p.lid else "open back")
                 print(f"{name:28s} {i['size'][0]:5.1f} x {i['size'][1]:5.1f} x {i['H']:.1f} mm  {extra:19s} "
                       f"thin {i['thin']:.2f} gaps {i['gaps']:.2f} sharp {i['sharp']:.3f} fits {i['fits']}{flag}")
                 entry["sizes"].setdefault(f"{tag_d:g}", {})[style] = dict(w=i["size"][0], h=i["size"][1], t=i["H"],
                                                                           file=f"{style}/{name}", pause=i["pause"])
+                if style == "glue" and p.lid:
+                    entry["sizes"][f"{tag_d:g}"][style]["lid"] = dict(
+                        file=f"{style}/{lid_name}", t=round(lid_h, 3))
                 if p.tiny and key in TINY_DETAILS:
                     label, color, select = TINY_DETAILS[key]
                     selected = []

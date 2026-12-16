@@ -29,6 +29,9 @@ for name in ("tiny", "slim"):
                 if not path.is_file():
                     raise FileNotFoundError(path)
                 model["mesh"] = preview_mesh(path)
+                if "lid" in model:
+                    lid = model["lid"]
+                    lid["mesh"] = preview_mesh(root / f"stl_{name}" / lid["file"])
     payload = json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")
     html = html.replace(f"__{name.upper()}__", payload)
 html = html.replace("__VIEWER__", (root / "viewer.js").read_text(encoding="utf8"))

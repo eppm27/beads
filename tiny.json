@@ -23,7 +23,11 @@
           "h": 14.4,
           "t": 5.6,
           "file": "glue/lib_clover_glue_6mm.stl",
-          "pause": 0.6
+          "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_clover_lid_6mm.stl",
+            "t": 0.6
+          }
         }
       }
     },
@@ -84,6 +88,10 @@
           "t": 5.6,
           "file": "glue/lib_berry_glue_6mm.stl",
           "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_berry_lid_6mm.stl",
+            "t": 0.6
+          },
           "detailBounds": [
             [
               -3.873,
@@ -143,7 +151,11 @@
           "h": 9.5,
           "t": 5.6,
           "file": "glue/lib_donut_glue_6mm.stl",
-          "pause": 0.6
+          "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_donut_lid_6mm.stl",
+            "t": 0.6
+          }
         }
       }
     },
@@ -188,7 +200,11 @@
           "h": 11.2,
           "t": 5.6,
           "file": "glue/lib_frog_glue_6mm.stl",
-          "pause": 0.6
+          "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_frog_lid_6mm.stl",
+            "t": 0.6
+          }
         }
       }
     },
@@ -227,7 +243,11 @@
           "h": 11.6,
           "t": 5.6,
           "file": "glue/lib_ghost_glue_6mm.stl",
-          "pause": 0.6
+          "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_ghost_lid_6mm.stl",
+            "t": 0.6
+          }
         }
       }
     },
@@ -268,7 +288,11 @@
           "h": 10.6,
           "t": 5.6,
           "file": "glue/lib_penguin_glue_6mm.stl",
-          "pause": 0.6
+          "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_penguin_lid_6mm.stl",
+            "t": 0.6
+          }
         }
       }
     },
@@ -329,6 +353,10 @@
           "t": 5.6,
           "file": "glue/lib_daisy_glue_6mm.stl",
           "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_daisy_lid_6mm.stl",
+            "t": 0.6
+          },
           "detailBounds": [
             [
               -5.717,
@@ -401,6 +429,10 @@
           "t": 5.6,
           "file": "glue/lib_egg_glue_6mm.stl",
           "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_egg_lid_6mm.stl",
+            "t": 0.6
+          },
           "detailBounds": [
             [
               -4.346,
@@ -473,6 +505,10 @@
           "t": 5.6,
           "file": "glue/lib_rice_glue_6mm.stl",
           "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_rice_lid_6mm.stl",
+            "t": 0.6
+          },
           "detailBounds": [
             [
               -4.109,
@@ -539,6 +575,10 @@
           "t": 5.6,
           "file": "glue/lib_shroom_glue_6mm.stl",
           "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_shroom_lid_6mm.stl",
+            "t": 0.6
+          },
           "detailBounds": [
             [
               -2.631,
@@ -590,7 +630,11 @@
           "h": 11.2,
           "t": 5.6,
           "file": "glue/lib_cat_glue_6mm.stl",
-          "pause": 0.6
+          "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_cat_lid_6mm.stl",
+            "t": 0.6
+          }
         }
       }
     },
@@ -629,7 +673,11 @@
           "h": 13.4,
           "t": 5.6,
           "file": "glue/lib_paw_glue_6mm.stl",
-          "pause": 0.6
+          "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_paw_lid_6mm.stl",
+            "t": 0.6
+          }
         }
       }
     },
@@ -668,7 +716,11 @@
           "h": 13.4,
           "t": 5.6,
           "file": "glue/lib_avocado_glue_6mm.stl",
-          "pause": 0.6
+          "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_avocado_lid_6mm.stl",
+            "t": 0.6
+          }
         }
       }
     },
@@ -707,7 +759,11 @@
           "h": 15.7,
           "t": 5.6,
           "file": "glue/lib_heart_glue_6mm.stl",
-          "pause": 0.6
+          "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_heart_lid_6mm.stl",
+            "t": 0.6
+          }
         }
       }
     },
@@ -746,7 +802,11 @@
           "h": 11.9,
           "t": 5.6,
           "file": "glue/lib_dumpling_glue_6mm.stl",
-          "pause": 0.6
+          "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_dumpling_lid_6mm.stl",
+            "t": 0.6
+          }
         }
       }
     },
@@ -785,7 +845,11 @@
           "h": 10.5,
           "t": 5.6,
           "file": "glue/lib_bao_glue_6mm.stl",
-          "pause": 0.6
+          "pause": 0.6,
+          "lid": {
+            "file": "glue/lib_bao_lid_6mm.stl",
+            "t": 0.6
+          }
         }
       }
     },
