@@ -1,81 +1,161 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Signature NFC beads</title>
-<meta name="claude:search" content="A gallery of cute 3D-printable bracelet bead designs that each hide an NFC tag, so a phone tap opens a link. The library edition prints in one colour on a shared makerspace printer and is finished with paint pens; switch between tiny and slim sizes and painted or as-printed previews. All designs are rounded with no sharp points. Includes a library visit checklist and Cura pause steps. Looks like a pastel bead catalogue or product lookbook.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Beadbox · NFC bracelet beads</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffe1ea,#2a1522);--ink:light-dark(#3a1b2b,#fbe9f0);--soft:light-dark(#7a4a60,#d9b3c4);--card:light-dark(#fff,#3a1f30);--plate:light-dark(#fff4f7,#4a2a3d);--line:light-dark(#f3c4d3,#5c3549);--accent:#e8336d;--cord:light-dark(#c25d82,#f08db0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
-.alt{background:var(--card)}.alt .step,.alt .card{background:var(--plate)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{max-width:64ch;color:var(--soft);font-size:17px;margin:14px 0 0}
-#strand{width:100%;height:auto;display:block;margin-top:clamp(12px,3vw,28px)}
-#strand g.bead{cursor:pointer}
-#strand g.bead:focus{outline:none}#strand g.bead:focus-visible path:nth-child(2){stroke:var(--accent);stroke-width:.6}
-.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:18px}
-.seg{display:inline-flex;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px}
-.seg button{font:700 15px Nunito,sans-serif;color:var(--ink);background:none;border:0;border-radius:999px;min-height:40px;padding:0 15px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
-button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px;margin-top:22px}
-.card{background:var(--card);border-radius:22px;padding:14px 14px 18px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:20px}
-.card:target{box-shadow:0 0 0 3px var(--accent)}
-.plate{background:var(--plate);border-radius:16px;aspect-ratio:4/3;position:relative;overflow:hidden}
-.plate svg{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
-.meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.size{font-weight:700;color:var(--soft);font-size:14px}
-.idea{margin:0;color:var(--soft)}
-.sw{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
-.sw span{display:inline-flex;align-items:center;gap:6px}
-.sw i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:inline-block}
-.file{font:600 13px ui-monospace,Consolas,monospace;color:var(--soft);overflow-wrap:anywhere}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:20px}
-.step{background:var(--card);border-radius:20px;padding:18px}
-.step b{display:block;font:600 30px Fredoka,sans-serif;color:var(--accent);line-height:1.1;margin-bottom:6px}
-.step p,.step li{color:var(--soft)}.step p{margin:6px 0 0}
-.step ul{margin:8px 0 0;padding-left:1.2em}.step li{margin:3px 0}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:20px}
-.note{font-size:14px;color:var(--soft);margin-top:14px}
-.small .plate{aspect-ratio:1}.small .card{padding:10px}
-.small{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
-code{font:600 14px ui-monospace,Consolas,monospace;background:var(--plate);padding:1px 5px;border-radius:6px}
+@font-face{font-family:Fredoka;src:url(fonts/fredoka.woff2);font-weight:300 700}
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2);font-weight:200 1000}
+:root{--ink:#392732;--accent:#c33462;--line:#ebdfda;--card:white;--soft:#735f69;--plate:#fff2f2}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fffcf7;font:600 16px/1.5 Nunito,sans-serif}
+.wrap{width:min(90%,1200px);margin:auto}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:800 15px Nunito,sans-serif}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #ae3477;outline-offset:3px}
+header,.logo,nav,.pill,.toolbar,.controls,.seg,.meta,.title,.download{display:flex;align-items:center}
+header,.toolbar,.meta,.download{justify-content:space-between}
+header{height:84px}
+.logo{font:650 31px Fredoka;gap:9px;letter-spacing:-1px}
+nav{gap:36px}
+nav a:hover,nav a:first-child,.pill:hover,.heart:hover{color:var(--accent)}
+.pill{gap:8px;background:white;border:1px solid var(--line);padding:10px 17px;border-radius:28px}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+[aria-pressed=true] .icon{fill:#ef5882;stroke:#c33462}
+.hero{background-color:#ffdee4;background-image:linear-gradient(#ffffff4d 1px,transparent 1px),linear-gradient(90deg,#ffffff4d 1px,transparent 1px);background-size:32px 32px;border-radius:32px;display:flex;align-items:center;overflow:hidden;position:relative}
+.copy{padding:44px 0 44px 5%;width:45%;z-index:1}
+h1,h2,h3{font:600 36px/1.05 Fredoka,sans-serif;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(48px,5.5vw,76px);line-height:.98;font-weight:650}
+h1 span{color:#cf3766}
+.copy p{font-size:18px;max-width:365px;margin:18px 0 0}
+#strand{width:58%;margin-left:-3%;overflow:visible}
+.bead{cursor:pointer}
+.bead:hover,.bead:focus-visible{filter:brightness(1.08)}
+.toolbar{margin:42px 0 22px;gap:18px;flex-wrap:wrap}
+.title{gap:12px}
+#count{background:#ffe1e8;color:#992448;border-radius:30px;padding:2px 11px;font-weight:900}
+.controls{gap:16px}
+.seg{background:#f3ede7;border-radius:28px;padding:4px}
+.seg button{padding:10px 17px;border-radius:25px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:white}
+.seg button:hover:not([aria-pressed=true]){background:#fff9}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card,.step,dialog{border:1px solid var(--line);background:white;border-radius:23px;box-shadow:0 4px 0 #43261208}
+.card{position:relative;transition:transform .2s;overflow:hidden}
+.card:hover{transform:translateY(-4px)}
+.open{display:block;width:100%;text-align:left}
+.plate{height:clamp(168px,16vw,224px);display:grid;place-items:center}
+.plate svg{width:78%;height:78%;overflow:visible}
+.heart,.close{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#ffffffec;position:absolute;top:13px;right:13px}
+.meta{padding:17px 18px 18px}
+.meta strong,h3{font:580 22px Fredoka}
+.dots{display:flex;padding-left:6px}
+.dots i,.sw i{display:inline-block;width:19px;height:19px;border-radius:50%;border:1px solid #42203322;box-shadow:0 0 0 2px white;margin-left:-2px}
+.band{padding:50px 0;margin-top:40px}
+.alt{background:#fff0ed}
+.step{padding:23px;min-width:0;overflow-wrap:anywhere}
+.step b{display:block;font:550 24px Fredoka;color:var(--accent);margin-bottom:10px}
+.step ul{padding-left:18px}
+.step li{margin:8px 0}
+.steps,.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px;margin-top:24px}
+.note,.step p,dialog p{color:var(--soft)}
+dialog{padding:0;width:min(94%,460px);color:inherit}
+dialog::backdrop{background:#27152380}
+.details{padding:24px}
+.sw{display:flex;gap:15px;font-size:14px}
+.sw i{vertical-align:middle;margin-right:6px}
+.download{border-top:1px solid var(--line);padding:14px 0;gap:10px}
+.download small{display:block;color:var(--soft)}
+.download a{border-radius:25px;background:var(--ink);color:white;padding:10px 16px}
+.download a:hover{background:var(--accent)}
+#empty{padding:32px;text-align:center}
+@media(max-width:980px){
+.grid{grid-template-columns:repeat(3,1fr);gap:14px}
+.copy p{font-size:16px}
+.controls{gap:8px}
+.seg button{padding:9px 12px}
+}
+@media(max-width:760px){
+header{height:auto;flex-wrap:wrap;padding:16px 0}
+nav{order:3;width:100%;justify-content:center;gap:22px;margin-top:16px}
+.hero{flex-direction:column;border-radius:23px}
+.copy{width:100%;padding:26px 14px 0;text-align:center}
+.copy p{margin:12px auto 0}
+#strand{width:95%;margin:-5px auto 0}
+.toolbar{margin:26px 0 16px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.controls{flex-wrap:wrap}
+h2{font-size:30px}
+.meta{padding:12px;align-items:flex-start;flex-direction:column;gap:8px}
+.meta strong{font-size:18px}
+.dots i{width:15px;height:15px}
+.plate{height:36vw}
+.heart{top:6px;right:6px;width:30px;height:30px}
+.heart svg{width:17px}
+.plate svg{height:68%;margin-top:10px}
+dialog .plate{height:165px}
+.card{border-radius:17px}
+}
+@media(prefers-reduced-motion:reduce){.card:hover{transform:none}}
+@media(prefers-color-scheme:dark){
+:root{--line:#594250;--soft:#dac1cc;--card:#392734}
+body{background:#231b22;color:#fff3ec}
+.hero,.plate,.heart,.seg,.download a,.pill,.close{color:var(--ink)}
+.card,.step,dialog{background:var(--card)}
+.alt{background:#2d202a}
+.step b,nav a:first-child,nav a:hover{color:#ff96b4}
+.download a{background:#ffe1e8}
+.download a:hover{color:white}
+}
 </style>
 </head>
 <body>
-<section class="band">
-  <div class="wrap">
-    <h1>Signature NFC beads</h1>
-    <p class="lead">Soft, rounded bracelet beads with no points or sharp corners, in two sizes: 14 tiny ones around a 6 mm NFC tag (mostly 9–14 mm, about half to two-thirds of a 5c coin), picked because you can tell what they are at a glance, and slim ones (13–19 mm) around a 10 mm tag. They print in one colour on the makerspace printer, then get finished with paint pens. Each one hides a tiny NFC tag, so a phone tap opens whatever link its wearer writes to it. Tap a bead to jump to it.</p>
-    <div class="bar">
-      <div class="seg" role="group" aria-label="Preview">
-        <button id="vp" aria-pressed="true">Painted</button><button id="vr" aria-pressed="false">As printed</button>
-      </div>
-      <div class="seg" role="group" aria-label="Size">
-        <button id="sT" aria-pressed="true">Tiny · 6 mm tag</button><button id="sS" aria-pressed="false">Slim · 10 mm tag</button>
-      </div>
-   </div>
-    <svg id="strand" viewBox="0 0 1200 350" role="img" aria-label="The beads strung on a cord with small spacer beads"></svg>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<path id="heartIcon" d="M12 21C10 19 2 14 2 8.5A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 10 2.5C22 14 14 19 12 21Z"/>
+<filter id="round" x="-40%" y="-40%" width="180%" height="190%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceAlpha" stdDeviation=".34" result="blur"/>
+ <feOffset in="blur" dx=".18" dy=".38" result="offset"/>
+ <feComposite in="SourceAlpha" in2="offset" operator="out" result="rim"/>
+ <feFlood flood-color="white" flood-opacity=".76"/>
+ <feComposite in2="rim" operator="in" result="shine"/>
+ <feOffset in="blur" dx="-.25" dy="-.5" result="offset"/>
+ <feComposite in="SourceAlpha" in2="offset" operator="out" result="rim"/>
+ <feFlood flood-color="#57231f" flood-opacity=".42"/>
+ <feComposite in2="rim" operator="in" result="shade"/>
+ <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="shine"/></feMerge>
+</filter>
+</defs></svg>
+<header class="wrap">
+<a class="logo" href="#"><svg width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true">
+<g fill="#ff769d"><circle id="petal" cy="-11" r="8.5"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/></g><circle r="7" fill="#ffdf69"/></svg>Beadbox</a>
+<nav><a href="#gallery">Gallery</a><a href="#print">Print guide</a><a href="#nfc">NFC tips</a></nav>
+<button id="saved" class="pill" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><use href="#heartIcon"/></svg>Saved <span id="total">0</span></button>
+</header>
+<main>
+<div class="wrap">
+<section class="hero">
+<div class="copy"><h1>NFC bracelet<br><span>beads</span></h1>
+<p>3D print a bead, add an NFC tag and share your favourite link with a tap.</p></div>
+<svg id="strand" viewBox="0 0 640 340" role="group" aria-label="Explore beads on a bracelet"></svg>
 </section>
-
-<section class="band" style="padding-top:0">
-  <div class="wrap">
-    <h2>Library edition</h2>
-    <p class="lead">Every corner is rounded, the top and bottom edges are rounded over, and nothing thin sticks out. Eyes and lines are engraved into the surface, so paint sits in them. Blobs like blush, frosting and leaves stand up with rounded tops, so they're easy to dab. The tiny size keeps it simple: the shape does the work, plus one or two signature details (seeds, icing, spots, two eyes) and nothing else. The swatches show the filament colour first, then the two paint colours. Any light filament works if the library doesn't have that colour.</p>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-<section class="band alt">
+<section id="gallery">
+<div class="toolbar">
+<div class="title"><h2 id="heading">Bead gallery</h2><span id="count" aria-live="polite"></span></div>
+<div class="controls">
+<div class="seg" role="group" aria-label="NFC tag diameter">
+<button id="sT" aria-pressed="true">Tiny · 6 mm</button><button id="sS" aria-pressed="false">Slim · 10 mm</button>
+</div>
+<div class="seg" role="group" aria-label="Preview">
+<button id="vp" aria-pressed="true">Painted</button><button id="vr" aria-pressed="false">As printed</button>
+</div>
+</div></div>
+<div class="grid" id="grid"></div>
+<p id="empty" hidden>No saved beads in this size yet. Select a heart in the gallery to save a bead.</p>
+</section></div>
+<dialog aria-labelledby="name"></dialog>
+<section class="band alt" id="print">
   <div class="wrap">
     <h2>Two ways to fit the tag</h2>
     <div class="two">
@@ -101,7 +181,7 @@ code{font:600 14px ui-monospace,Consolas,monospace;background:var(--plate);paddi
 
 <section class="band alt">
   <div class="wrap">
-    <h2>Making something pop up</h2>
+    <h2 id="nfc">Program your NFC tag</h2>
     <div class="steps">
       <div class="step"><h3>Write a link</h3><p>Use a free app like NFC Tools. A URL works on iPhone and Android, and an Instagram or LinkedIn profile opens straight in its app.</p></div>
       <div class="step"><h3>Test before sealing</h3><p>Write and tap-test the bare tag first, so a dud never ends up glued or printed in.</p></div>
@@ -111,71 +191,159 @@ code{font:600 14px ui-monospace,Consolas,monospace;background:var(--plate);paddi
   </div>
 </section>
 
+</main>
 <script>
-{
-const SETS = {tiny: __TINY__, slim: __SLIM__};
-let LIB = SETS.tiny;
+const sets = {tiny: __TINY__, slim: __SLIM__};
+const $ = id => document.getElementById(id);
+const modal = document.querySelector('dialog');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-let raw = false, tag = '6';
-const MONO = '#f6efe6', EDGE = 'rgba(40,20,30,.35)';
+let size = 'tiny', raw = false, savedOnly = false;
+let saved = new Set();
+try { saved = new Set(JSON.parse(localStorage.getItem('beadbox.saved'))); } catch {}
+const idOf = d => size + '-' + d.key;
+const palettes = ['#ffe5e4','#e2efcf','#e5e2ff','#ffefc8','#d8f0fa','#f7dff0'];
+const order = ['berry','frog','donut','ghost','penguin','paw','clover','daisy','cat','shroom','avocado','rice','heart','egg'];
+sets.tiny.sort((a,b) => order.indexOf(a.key) - order.indexOf(b.key));
 
-function libSVG(d, shadow) {
-  const [b, l, t] = raw ? [MONO, 'rgba(70,40,50,.42)', MONO] : d.colors;
-  return (shadow ? `<path d="${d.svg.body}" fill="rgba(60,20,40,.16)" fill-rule="evenodd" transform="translate(.5,.9)"/>` : '') +
-    `<path d="${d.svg.body}" fill="${b}" stroke="${EDGE}" stroke-width=".22" fill-rule="evenodd"/>` +
-    `<path d="${d.svg.blobs}" fill="${t}" stroke="${raw ? EDGE : 'rgba(40,20,30,.22)'}" stroke-width=".18" fill-rule="evenodd"/>` +
-    `<path d="${d.svg.lines}" fill="${l}" fill-rule="evenodd"/>`;
+function bead(d) {
+  const [base,line,top] = raw ? ['#fff5e6','#c4b8a8','#fff6e9'] : d.colors;
+  const path = (shape, color) => shape ? `<path fill="${color}" fill-rule="evenodd" d="${shape}"/>` : '';
+  const body = path(d.svg.body,base);
+  return `<g transform="translate(.14 .65)">${body}${path(d.svg.body,'#42202b55')}</g>
+    <g filter="url(#round)">${body}</g>
+    <g filter="url(#round)">${path(d.svg.blobs,top)}</g>${path(d.svg.lines,line)}`;
 }
-const vb = d => { const [x0, y0, x1, y1] = d.bbox; return `${x0 - 2} ${y0 - 2} ${x1 - x0 + 4} ${y1 - y0 + 4}`; };
+function plate(d) {
+  const [x,y,r,b] = d.bbox;
+  const length = Math.max(r-x,b-y)*1.28;
+  const box = [(x+r-length)/2,(y+b-length)/2+.3,length,length].join(' ');
+  return `<div class="plate" style="background:${palettes[sets[size].indexOf(d)%6]}">
+    <svg aria-hidden="true" viewBox="${box}" style="filter:drop-shadow(1px 7px 4px #68314128)">${bead(d)}</svg></div>`;
+}
+function swatches(d, labels=false) {
+  const names = ['Filament','Lines','Raised'];
+  return d.colors.map((color,i) => i && !d.svg[i===1?'lines':'blobs'] ? '' :
+    `<span><i style="background:${color}" title="${names[i]} ${color}"></i>${labels?names[i]:''}</span>`).join('');
+}
+function details(d) {
+  const tag = size==='tiny' ? 6 : 10;
+  const models = d.sizes[tag];
+  modal.innerHTML = plate(d) + `
+    <button class="close" aria-label="Close" autofocus>✕</button>
+    <div class="details"><h2 id="name">${esc(d.title)}</h2>
+    <p>${esc(d.idea)}</p>
+    <div class="sw">${swatches(d,true)}</div>
+    <p>For a ${tag} mm tag · Width × height × thickness</p>
+    ${['glue','pause'].map(key => {
+      const m = models[key];
+      return `<div class="download"><div>${key==='glue'?'Glue-in':'Pause at '+(m.pause+.1).toFixed(1)+' mm'}
+        <small>${m.w} × ${m.h} × ${m.t} mm</small></div>
+        <a href="stl_${size}/${esc(m.file)}" download aria-label="Download ${key} STL">STL ↓</a></div>`;
+    }).join('')}</div>`;
+  modal.querySelector('button').onclick = () => modal.close();
+  modal.showModal();
+}
+modal.onclick = e => { if(e.target===modal) modal.close(); };
 
 function grid() {
-  document.getElementById('grid').innerHTML = LIB.map(d => {
-    const s = d.sizes[tag];
-    return `<article class="card" id="${esc(d.key)}">
-      <div class="plate"><svg viewBox="${vb(d)}" aria-label="${esc(d.title)} bead, top view">${libSVG(d, true)}</svg></div>
-      <div class="meta"><h3>${esc(d.title)}</h3><span class="size">${s.pause.w} × ${s.pause.h} mm</span></div>
-      <p class="idea">${esc(d.idea)}</p>
-      <div class="sw">${['filament', 'line paint', 'dab paint'].map((n, i) => `<span><i style="background:${d.colors[i]}"></i>${n}</span>`).join('')}</div>
-      <div class="file">pause: ${s.pause.w} × ${s.pause.h} × ${s.pause.t} mm<br>glue: ${s.glue.w} × ${s.glue.h} × ${s.glue.t} mm<br>${tag === '6' ? 'stl_tiny' : 'stl_slim'}/…/lib_${esc(d.key)}_…_${tag}mm.stl</div>
-    </article>`;
-  }).join('');
+  const list = sets[size].filter(d => !savedOnly || saved.has(idOf(d)));
+  $('total').textContent = saved.size;
+  $('count').textContent = list.length;
+  $('empty').hidden = !!list.length;
+  $('heading').textContent = savedOnly ? 'Saved beads' : 'Bead gallery';
+  $('saved').setAttribute('aria-pressed',savedOnly);
+  $('grid').innerHTML = list.map(d => `
+    <article class="card" id="${d.key}">
+      <button class="open" aria-label="View ${esc(d.title)} and download STL">
+        ${plate(d)}<div class="meta"><strong>${esc(d.title)}</strong><span class="dots">${swatches(d)}</span></div>
+      </button>
+      <button class="heart" aria-label="Save ${esc(d.title)}" aria-pressed="${saved.has(idOf(d))}">
+        <svg class="icon" viewBox="0 0 24 24"><use href="#heartIcon"/></svg>
+      </button>
+    </article>`).join('');
+  $('grid').querySelectorAll('article').forEach((card,i) => {
+    const d = list[i];
+    card.querySelector('.open').onclick = () => details(d);
+    card.querySelector('.heart').onclick = e => {
+      const key = idOf(d);
+      if(saved.has(key)) saved.delete(key); else saved.add(key);
+      try { localStorage.setItem('beadbox.saved',JSON.stringify([...saved])); } catch {}
+      $('total').textContent = saved.size;
+      e.currentTarget.setAttribute('aria-pressed',saved.has(key));
+      if(savedOnly) {
+        grid();
+        const buttons = $('grid').querySelectorAll('.heart');
+        (buttons[i] || buttons[i-1] || $('saved')).focus({preventScroll:true});
+      }
+    };
+  });
 }
 
 function strand() {
-  const W = 1200, n = LIB.length, k = Math.min(8, 112 / Math.max(...LIB.map(d => d.bbox[2] - d.bbox[0])));
-  const P = t => [40 + t * (W - 80), 90 + 150 * Math.sin(Math.PI * t)];
-  const spacers = ['#ffd3e0', '#c9e8ff', '#fff1a8', '#d7f5c9', '#e6dcff'];
-  let out = `<path d="M${Array.from({length: 61}, (_, i) => P(i / 60).map(v => v.toFixed(1)).join(',')).join(' L')}" fill="none" stroke="var(--cord)" stroke-width="3" stroke-linecap="round"/>`;
-  for (let i = 0; i <= n; i++) {
-    const [x, y] = P((i + 0.5) / (n + 1));
-    out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${spacers[i % 5]}" stroke="rgba(40,20,30,.3)" stroke-width="1.2"/>`;
+  const colors = ['#ff82a5','#ffcf52','#fff9ec','#b49afa','#83d9ca','#fff9ec'];
+  const point = a => [240*Math.cos(a),104*Math.sin(a)];
+  const keys = size==='tiny' ? ['ghost','donut','frog','daisy','berry'] : ['cloud','donut','frog','bao','berry'];
+  let art = `<defs>${colors.map((color,i)=>`
+    <radialGradient id="ball${i}" cx="35%" cy="26%" r="76%">
+      <stop stop-color="white"/><stop offset=".28" stop-color="${color}"/>
+      <stop offset=".68" stop-color="${color}"/><stop offset="1" stop-color="${color}" style="stop-color:color-mix(in srgb,${color},#691d39 32%)"/>
+    </radialGradient>`).join('')}</defs>`;
+  for(const [x,y,s,c] of [[86,62,19,'#ffad27'],[121,38,9,'white'],[561,235,21,'#ffad27'],[533,259,10,'white'],[40,256,14,'#ee6792'],[344,152,17,'white'],[307,142,8,'#ef779b']]){
+    art += `<path fill="${c}" transform="translate(${x} ${y}) scale(${s})" d="M0 -1 Q.13 -.12 1 0 Q.12 .13 0 1 Q-.12 .12 -1 0 Q-.12 -.13 0 -1"/>`;
   }
-  LIB.forEach((d, i) => {
-    const t = (i + 1) / (n + 1), [x, y] = P(t), [x2, y2] = P(t + 0.001);
-    const ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
-    out += `<g class="bead" tabindex="0" role="link" aria-label="${esc(d.title)}" data-k="${esc(d.key)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${k})">${libSVG(d, true)}</g>`;
+  art += '<g transform="translate(315 156) rotate(-10)" style="filter:drop-shadow(2px 8px 4px #98374d38)"><ellipse rx="240" ry="104" fill="none" stroke="#ac566e" stroke-width="5"/>';
+  // Space the round beads by arc length along the back of the bracelet.
+  let distance = 0, prev = point(Math.PI), i = 0;
+  for(let t=Math.PI;t<2*Math.PI;t+=.002) {
+    const [x,y] = point(t);
+    distance += Math.hypot(x-prev[0],y-prev[1]);
+    prev = [x,y];
+    if(distance>=27) {
+      art += `<circle cx="${x}" cy="${y}" r="14" fill="url(#ball${i++%6})"/>`;
+      distance=0;
+    }
+  }
+  for(let j=0;j<4;j++){
+    for(let k=-1;k<=1;k++){
+      const x=165-j*110+k*21;
+      const y=104*Math.sqrt(1-(x/240)**2);
+      art+=`<circle cx="${x}" cy="${y}" r="12" fill="url(#ball${(j*2+k+6)%6})"/>`;
+    }
+  }
+  keys.forEach((key,j)=>{
+    const d = sets[size].find(item=>item.key===key);
+    const x=220-j*110, y=104*Math.sqrt(1-(x/240)**2);
+    const scale=Math.min(96/(d.bbox[2]-d.bbox[0]),115/(d.bbox[3]-d.bbox[1]));
+    art+=`<g role="button" tabindex="0" aria-label="${esc(d.title)}" class="bead" transform="translate(${x} ${y}) rotate(${[ -32,-9,4,17,30 ][j]}) scale(${scale})">${bead(d)}</g>`;
   });
-  const svg = document.getElementById('strand');
-  svg.innerHTML = out;
-  svg.querySelectorAll('g.bead').forEach(g => {
-    const go = () => { location.hash = g.dataset.k; document.getElementById(g.dataset.k).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
-    g.addEventListener('click', go);
-    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  $('strand').innerHTML=art+'</g>';
+  $('strand').querySelectorAll('.bead').forEach((g,j)=>{
+    g.onclick=()=>details(sets[size].find(d=>d.key===keys[j]));
+    g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick();}};
   });
 }
-
-function render() {
-  grid(); strand();
-  const pz = LIB[0].sizes[tag].pause.pause;
-  document.getElementById('pz').textContent = `${(pz + 0.1).toFixed(1)} mm for the ${tag === '6' ? 'tiny' : 'slim'} beads (the tag pocket ends at ${pz.toFixed(1)} mm; 0.2 mm layers)`;
+function render(){
+  grid();
+  strand();
+  const tag = size==='tiny'?6:10;
+  const pz = sets[size][0].sizes[tag].pause.pause;
+  $('pz').textContent = `${(pz+.1).toFixed(1)} mm for ${size} beads (the pocket ends at ${pz} mm with 0.2 mm layers)`;
 }
-const pick = (on, off, fn) => document.getElementById(on).addEventListener('click', () => {
-  document.getElementById(on).setAttribute('aria-pressed', 'true'); document.getElementById(off).setAttribute('aria-pressed', 'false'); fn(); render();
+document.querySelectorAll('.seg button').forEach(btn=>btn.onclick=()=>{
+  for(const other of btn.parentNode.children) other.setAttribute('aria-pressed',other===btn);
+  size = $('sT').getAttribute('aria-pressed')==='true'?'tiny':'slim';
+  raw = $('vr').getAttribute('aria-pressed')==='true';
+  render();
 });
-pick('vp', 'vr', () => raw = false); pick('vr', 'vp', () => raw = true);
-pick('sT', 'sS', () => { LIB = SETS.tiny; tag = '6'; }); pick('sS', 'sT', () => { LIB = SETS.slim; tag = '10'; });
+$('saved').onclick=()=>{
+  savedOnly=!savedOnly;
+  if(savedOnly && saved.size && !sets[size].some(d=>saved.has(idOf(d)))) {
+    $(size==='tiny'?'sS':'sT').click();
+  } else grid();
+  $('gallery').scrollIntoView();
+};
+document.querySelector('nav a').onclick=()=>{savedOnly=false;grid();};
 render();
-}
 </script>
 </body>
 </html>

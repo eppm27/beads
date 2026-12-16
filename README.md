@@ -1,13 +1,25 @@
-# NFC bracelet bead
+# Beadbox · NFC bracelet beads
 
-A 3D-printed bead that slides onto a bracelet cord and holds a tiny round NFC tag.
-Tap your phone on it to open a link, share a contact, run a shortcut, and so on.
+Print a bracelet bead, tuck a round NFC tag inside and tap it with a phone to share a playlist, portfolio or contact card.
 
-![beads](preview_beads_12mm.png)
+![Beadbox gallery with a strawberry, daisy, frog, iced donut and ghost on a bracelet](preview_gallery.png)
 
-## ★★★★★ Tiny beads for a 6 mm tag (about half a 5c coin)
+## Start with the gallery
 
-`stl_tiny/pause/` and `stl_tiny/glue/`. Keep it simple: 14 designs you can recognise at a glance from the outline alone, each with one or two signature details and no faces: strawberry (leafy cap + 5 seeds), iced donut (icing + hole), frog (two eyes in the bumps), ghost (two eyes), penguin (white eye dots + white tummy, one white paint pen).
+[Download the repository](https://github.com/eppm27/beads/archive/refs/heads/main.zip), unzip it and open **[bead_gallery.html](bead_gallery.html)** in a browser. Keep the STL folders beside it so the download buttons work. No server or Python installation is needed.
+
+Choose a **tag diameter**, then select a bead to see its dimensions, paint colours and STL files. Hearts save favourites in your browser.
+
+| Collection | Tag | Designs | Glue in after printing | Pause during printing |
+| --- | --- | ---: | --- | --- |
+| Tiny | 6 mm | 14 | [Glue-in files](stl_tiny/glue) | [Pause files](stl_tiny/pause) |
+| Slim | 10 mm | 8 | [Glue-in files](stl_slim/glue) | [Pause files](stl_slim/pause) |
+
+**First print?** Test the bare tag with your phone before embedding it. Some phones struggle with 6 mm tags. The glue-in version lets you finish the print before fitting the tag.
+
+## Tiny beads for a 6 mm tag
+
+These 14 designs use rounded outlines and small painted details, such as strawberry seeds and donut icing.
 
 | Design | Pause version (w × h × thick) | Glue-in version |
 |---|---|---|
@@ -32,9 +44,9 @@ Tap your phone on it to open a link, share a contact, run a shortcut, and so on.
 - **Pause version:** in Cura, *Pause at height* at **4.3 mm** (pocket ends at 4.2). The glue-in version needs no pause.
 - Regenerate with: `python library_beads.py --tiny --tag-d 6 --tag-t 0.4 --cord-d 1.8 --round 0.6 --min-r 0.8 --stroke 0.8 --engrave 0.4 --raised 0.6 --bottom 0.8 --mid 0.6 --styles pause --wall 1.2 --out stl_tiny` (and `--styles glue --wall 1.5`).
 
-## ★★★★ Slim beads for a 10 mm tag
+## Slim beads for a 10 mm tag
 
-`stl_slim/pause/` and `stl_slim/glue/`. The same 8 rounded designs, made as small as a 10 mm tag allows, for a friendship bracelet. The gallery page `bead_gallery.html` shows these.
+`stl_slim/pause/` and `stl_slim/glue/`. Eight rounded designs, made as small as a 10 mm tag allows, for a friendship bracelet. The gallery page `bead_gallery.html` shows these.
 
 | Design | Pause version (w × h × thick) | Glue-in version |
 |---|---|---|
@@ -52,10 +64,10 @@ Tap your phone on it to open a link, share a contact, run a shortcut, and so on.
 - **Glue-in version:** no pause. Glue the tag into the back recess and seal it. Tap the back with the phone.
 - Regenerate with: `python library_beads.py --tag-d 10 --styles pause --wall 1.2 --cord-d 2.0 --round 0.8 --stroke 0.9 --out stl_slim`, and for glue `--styles glue --wall 1.5`.
 
-## ★★★★ Library edition (regular size)
+## Library edition (regular size)
 
 Made for the free Open Maker sessions at The Learning Space, Rhodes (one filament color, Cura, you run the printer yourself).
-Designs: capybara, frog, cloud, strawberry (round leaves), sprinkle donut, sleepy bao, shy ghost and round penguin. Each comes with 10 and 12 mm tags in `stl_library/`. The gallery page is `bead_gallery.html`.
+Designs: capybara, frog, cloud, strawberry (round leaves), sprinkle donut, sleepy bao, shy ghost and round penguin. Each comes with 10 and 12 mm tags in `stl_library/`. The interactive gallery covers the Tiny and Slim collections.
 
 - **Soft and rounded, nothing sharp.** Every outline corner has at least a 1 mm radius, anything thinner than 2 mm that sticks out is removed, the top and bottom edges are rounded over (1.2 mm radius, one layer at a time), and the raised bits have rounded tops. After printing, run a fingertip around each bead and sand any rough spot with 400+ grit sandpaper. Skip the brim if you can.
 - **One color, then paint.** Lines (eyes, mouths, seeds, sprinkles, pleats) are **engraved 0.6 mm**. Color them in with a fine paint pen and wipe the surface with a damp cloth. Blobs (blush, frosting, leaves, yuzu, penguin face) are **raised 0.8 mm**, ready to dab with paint. Finish with a clear coat.
@@ -67,13 +79,13 @@ Designs: capybara, frog, cloud, strawberry (round leaves), sprinkle donut, sleep
 
 Make more with `python library_beads.py`. Each design is three 2D shapes: the outline, the engraved lines and the raised blobs.
 
-## ★★★ Signature bead collection (8 designs)
+## Signature bead collection (8 designs)
 
 *Older multi-color set. These don't have the rounded edges or corners of the library edition (the mixtape has corners and the strawberry has pointy leaves), so use the library edition for anything you'll wear or give away.*
 Capybara, onigiri, toast, toadstool, frog, sleepy cloud, mixtape and strawberry. Each comes in a 10 mm and a 12 mm tag version in `stl_signature/`.
 Every bead has the same inside and prints the same way: **pause at Z 6.2** (drop the tag in), **color change at 6.8** (details), **color change at 7.2** (top bits). Make more with `python signature_beads.py`. New designs are just three 2D layers, and the builder scales them so the tag fits.
 
-## ★★ Signature bead: sleepy capybara with a yuzu
+## Signature bead: sleepy capybara with a yuzu
 
 ![capybara bead](preview_capy.png)
 
@@ -89,7 +101,7 @@ Skip steps 2–3 and it still looks cute in one color (cream or matte brown). Th
 
 The cord hole is 2.8 mm and runs side to side behind the eyes. Regenerate with `python capy_bead.py --cord-d 2.2` and so on.
 
-## ★ The "@" centerpiece bead (friendship bracelet → socials / portfolio)
+## The "@" centerpiece bead (friendship bracelet → socials / portfolio)
 
 ![@ beads](preview_at_beads.png)
 
@@ -110,7 +122,9 @@ On a Bambu with AMS you can skip step 2 and paint the `@` with the paint tool in
 
 Other symbols: `python nfc_bead.py --tag-d 12 --styles sealed --symbol "@" --cord-d 2.8 --cover 0.6` (swap `@` for a letter like `K`, `#`, `♥`, and so on).
 
-## What's here
+## Classic beads and flat charms
+
+![Classic bracelet beads](preview_beads_12mm.png)
 
 | File | What it is |
 |---|---|
@@ -157,3 +171,8 @@ python nfc_bead.py --tag-d 12 --tag-t 0.45 --cord-d 2.4 --shapes heart --styles 
 
 Run `python nfc_bead.py -h` for all options (wall, cover thickness, minimum height, clearance…).
 A sealed bead prints its own pause height in the output, so use that number if you change anything.
+
+
+## Editing the gallery
+
+Edit `gallery_template.html` and run `python3 build_gallery.py` from the repository root. The script checks the referenced STL paths and embeds the previews from `tiny.json` and `slim.json` along with the local Fredoka and Nunito fonts. Font licences are in [fonts](fonts). Commit the regenerated `bead_gallery.html` alongside your changes.
