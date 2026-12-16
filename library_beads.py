@@ -281,15 +281,6 @@ def _pair(r, dx, y):
     return circle(r, -dx, y) + circle(r, dx, y)
 
 
-def _tiny_berry(w):
-    outline = _outline("berry")
-    cap = ellipse(1.7, 2.9, 0, 5.55)
-    for side in (-1, 1):
-        cap += ellipse(1.65, 3.55, 3.1*side, 5.6, 61*side)
-    seeds = _eyes(.96, 1.35, 4.4, -.55) + ellipse(.96, 1.35, 0, -.55) + _eyes(.96, 1.35, 2.2, -5.2)
-    return outline, seeds, cap
-
-
 def tiny_frog(w):
     eyes = arc(-5.6, 5.55, 1.35, 25, 155, w) + arc(5.6, 5.55, 1.35, 25, 155, w)
     face = eyes + _pair(.76, 1.45, 1.45) + _smile(0, -1, 2.6, w)
@@ -297,8 +288,11 @@ def tiny_frog(w):
 
 
 def tiny_ghost(w):
+    # A little floating skirt, with one hand raised higher than the other.
+    body = _outline("ghost") + ellipse(2.05, 3.5, -8.5, -.3, 42)
+    body += ellipse(1.9, 3.0, 8.45, -2.7, 35)
     face = sleepy_eyes(3.25, 2.8, 1.45, w) + _smile(0, .15, 1.28, w)
-    return _outline("ghost"), face, _eyes(1.45, 1.02, 5.1, -.85)
+    return body, face, _eyes(1.52, 1.04, 5.4, -.95)
 
 
 def happy_donut(w, tiny=False):
@@ -342,40 +336,75 @@ def baby_penguin(w):
 def tiny_cat(w):
     outline, eyes, _ = cat(w)
     mouth = _smile(-1.18, -1.1, 1.5, w) + _smile(1.18, -1.1, 1.5, w)
-    return outline, eyes + mouth, _eyes(1.48, 1.06, 6.15, -1.8)
+    blush = _eyes(1.48, 1.06, 6.15, -1.8)
+    for side in (-1, 1):
+        blush += _hull(circle(1, 6.39*side, 8.46), ellipse(1.6, 1, 5.86*side, 6.6))
+    return outline, eyes + mouth, blush
 
 
 def tiny_heart(w):
-    face = sleepy_eyes(4, 2.35, 1.55, w) + _smile(0, -.25, 1.45, w)
-    return _outline("heart"), face, _eyes(1.68, 1.06, 6.4, -1.15)
+    wink = arc(4.05, 1.05, 1.64, 22, 158, w)
+    face = ellipse(1.03, 1.34, -4.05, 1.83) + wink + _smile(0, .16, 1.72, w)
+    return _outline("heart"), face, _eyes(1.73, 1.09, 6.21, -1.58)
 
 
 def tiny_rice(w):
     body, _, wrap = rice(w)
-    face = _pair(1.02, 3.35, 1.8) + _smile(0, .55, 1.2, w)
-    return body, face, wrap
+    face = _pair(1.08, 3.48, 1.74) + _smile(0, .42, 1.37, w)
+    cheeks = _eyes(1.57, 1.08, 6.15, -.67)
+    return body, face, wrap + cheeks
 
 
 def tiny_avocado(w):
     body, _, flesh = avocado(w)
-    face = _pair(.96, 2.85, 5.4) + _smile(0, 4.05, 1.12, w)
-    return body, face + circle(3.8, 0, -3.55), flesh
+    face = _pair(.96, 2.92, 5.56) + _smile(0, 4.24, 1.23, w)
+    # Keep the heart-shaped stone clear of the smile and skin.
+    tip = circle(1.25, 0, -6.15)
+    stone = _hull(circle(2.35, -1.99, -2.31), tip) + _hull(circle(2.35, 1.99, -2.31), tip)
+    return body, face + stone, flesh
 
 
 def tiny_berry(w):
-    body, _, crown = _tiny_berry(w)
-    face = _pair(1.02, 3.65, .05) + _smile(0, -1, 1.2, w)
-    seeds = _eyes(.9, 1.09, 2.8, -4.85) + ellipse(.84, 1.09, 0, -7.55)
-    return body, face + seeds, crown
+    body = _outline("berry")
+    crown = ellipse(1.52, 3.04, 0, 5.73)
+    for side in (-1, 1):
+        crown += ellipse(1.49, 3.9, 3.46*side, 5.62, side*62)
+    face = _eyes(1.01, 1.17, 3.72, .14) + _smile(0, -.82, 1.28, w)
+    seeds = _eyes(.86, 1.13, 2.64, -4.9) + ellipse(.85, 1.12, 0, -7.62)
+    cheeks = _eyes(1.33, 1.04, 6.08, -2.31)
+    return body, face + seeds, crown + cheeks
 
 
-def tiny_centre(fn, x, y):
-    """Small faces on raised centres leave the outer silhouette intact."""
-    def draw(w):
-        outline, _, relief = fn(w)
-        face = _pair(w / 2, 1.97, .92) + _smile(0, -.65, 1.04, w)
-        return outline, face.translate((x, y)), relief
-    return draw
+def tiny_daisy(w):
+    body, _, _ = daisy(w)
+    eyes = sum((arc(x, .74, 1.12, 24, 156, w) for x in (-2.43, 2.43)), CrossSection())
+    face = eyes + _smile(0, -.55, 1.45, w)
+    return body, face, circle(5.6) + _eyes(1.29, 1.14, 8.4, 0)
+
+
+def tiny_egg(w):
+    body, _, _ = egg(w)
+    # A dozing yolk with cheeks on the surrounding white.
+    face = sleepy_eyes(2.37, 1.92, 1.13, w) + ellipse(.86, .94, 0, -1.23)
+    yolk = circle(4.72, .56, .45)
+    cheeks = _eyes(1.19, 1.13, 7.25, -.44).translate((.56, 0))
+    return body, face.translate((.56, .45)), yolk + cheeks
+
+
+def tiny_paw(w):
+    body, _, pads = paw(w)
+    face = _eyes(.89, 1.03, 2.39, -1.81) + _smile(0, -2.74, 1.29, w)
+    return body, face, pads
+
+
+def tiny_mushroom(w):
+    body, _, relief = shroom(w)
+    stem = relief ^ rect(-20, -20, 20, -4)
+    # A cream stem, three cap spots and a little wink.
+    spots = _pair(1.87, 6.57, -.15) + circle(2.42, 0, 4.16)
+    wink = arc(2.12, -8.59, 1.02, 24, 156, w)
+    face = circle(.88, -2.05, -8.16) + wink + _smile(0, -9.53, 1.11, w)
+    return body, face, stem + spots
 
 
 @design("dumpling", "Dumpling", ("#ffdfad", "#633723", "#ff899b"),
@@ -411,8 +440,8 @@ TINY.update({
     "berry": tiny_berry, "donut": lambda w: happy_donut(w, tiny=True), "clover": happy_clover, "frog": tiny_frog,
     "ghost": tiny_ghost, "penguin": baby_penguin, "cat": tiny_cat,
     "heart": tiny_heart, "rice": tiny_rice, "avocado": tiny_avocado,
-    "egg": tiny_centre(egg, 1.32, .45), "daisy": tiny_centre(daisy, 0, 0),
-    "paw": tiny_centre(paw, 0, -1.95), "shroom": tiny_centre(shroom, 0, -9.1),
+    "egg": tiny_egg, "daisy": tiny_daisy,
+    "paw": tiny_paw, "shroom": tiny_mushroom,
 })
 
 # 10 mm collection. These use the same drawing coordinates as the library
@@ -488,6 +517,15 @@ TINY_KEEP = ["clover", "berry", "donut", "frog", "ghost", "penguin", "daisy", "e
              "avocado", "heart", "dumpling", "bao"]
 TINY_TITLE = {"donut": "Iced donut", "ghost": "Little ghost", "heart": "Sweetheart"}
 TINY_IDEA = {"heart": "A link for someone you love."}
+# Identify raised paint regions by the centre of each separate island.
+# Store their physical bounds per variant for the 3D viewer.
+TINY_DETAILS = {
+    "rice": ("Blush", "#ff91a0", lambda x, y: abs(x) > 2),
+    "berry": ("Blush", "#ffa59c", lambda x, y: y < 0),
+    "egg": ("Blush", "#ff98a1", lambda x, y: abs(x) > 2),
+    "daisy": ("Blush", "#ff9890", lambda x, y: abs(x) > 2),
+    "shroom": ("Stem", "#fff0d3", lambda x, y: y < -2),
+}
 TINY_PAINT = {
     "cat": ("#2b2b30", "#ffd84d", "#ff9dae"),
     "heart": ("#ff8fab", "#752543", "#ed416c"),
@@ -678,6 +716,16 @@ def main():
                       f"thin {i['thin']:.2f} gaps {i['gaps']:.2f} sharp {i['sharp']:.3f} fits {i['fits']}{flag}")
                 entry["sizes"].setdefault(f"{tag_d:g}", {})[style] = dict(w=i["size"][0], h=i["size"][1], t=i["H"],
                                                                           file=f"{style}/{name}", pause=i["pause"])
+                if p.tiny and key in TINY_DETAILS:
+                    label, color, select = TINY_DETAILS[key]
+                    selected = []
+                    for island in blobs.decompose():
+                        left, bottom, right, top = island.bounds()
+                        if select((left + right)/2, (bottom + top)/2):
+                            selected.append(island)
+                    entry["sizes"][f"{tag_d:g}"][style]["detailBounds"] = [
+                        [round(v, 3) for v in island.bounds()] for island in selected
+                    ]
                 if "svg" not in entry:  # preview from the first size/style built
                     x0, y0, x1, y1 = outline.bounds()
                     entry["bbox"] = [round(v, 2) for v in (x0, -y1, x1, -y0)]
@@ -703,6 +751,10 @@ def main():
                             blobs = blobs - accent
                         entry["accent"] = dict(label=label, part=part, cutoff=cutoff)
                         entry["colors"] = [*entry["colors"], color]
+                    if p.tiny and key in TINY_DETAILS:
+                        detail = sum(selected, CrossSection())
+                        blobs = blobs - detail
+                        entry["detail"] = {"label": label, "color": color}
                     # The seeds share the engraving depth but use a lighter paint.
                     if p.tiny and key == "berry":
                         seeds = lines ^ rect(-20, -20, 20, -1.65)
@@ -711,6 +763,8 @@ def main():
                         name: svg_paths(shape.simplify(0.008))
                         for name, shape in (("body", outline), ("lines", lines), ("blobs", blobs))
                     }
+                    if "detail" in entry:
+                        entry["svg"]["detail"] = svg_paths(detail.simplify(.008))
                     if "accent" in entry:
                         entry["svg"]["accent"] = svg_paths(accent.simplify(.008))
                         if key == "penguin":

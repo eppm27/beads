@@ -38,7 +38,7 @@ function renderer(canvas, mesh, model, bead, tag, style) {
   const depth=new Float32Array(width*height);
   const [chip,cord]=components(tag,model,style);
   const paint=raw ? ['#f6ecdf','#cfbfae','#fff4e6','#cfbfae'] : bead.colors;
-  const colors=[...paint.slice(0,3),paint[3]||paint[1],'#ffa51e','#008999',paint[4]||paint[1]].map(hex=>
+  const colors=[...paint.slice(0,3),paint[3]||paint[1],'#ffa51e','#008999',paint[4]||paint[1],bead.detail?.color||paint[2]].map(hex=>
     hex.slice(1).match(/../g).map(v=>parseInt(v,16)));
   const accentIndex=bead.accent?.part==='blobs' ? 2 : 1;
   const face=model.t-(bead.svg.blobs ? (tag===6 ? .6:.8) : 0);
@@ -88,6 +88,11 @@ function renderer(canvas, mesh, model, bead, tag, style) {
           if(Math.abs(lo-floor)<.002 && hi<=model.t+.01){
             index=bead.svg.seeds && points[i+1]<-1.65 ? 3 : 1;
           } else if(hi>face+.002) index=2;
+          if(!raw && index===2 && model.detailBounds){
+            const x=(points[i]+points[i+3]+points[i+6])/3;
+            const y=(points[i+1]+points[i+4]+points[i+7])/3;
+            if(model.detailBounds.some(([l,b,r,t])=>x>=l && x<=r && y>=b && y<=t)) index=7;
+          }
           if(!raw && bead.accent && index===accentIndex){
             const x=(points[i]+points[i+3]+points[i+6])/3;
             const y=(points[i+1]+points[i+4]+points[i+7])/3;
