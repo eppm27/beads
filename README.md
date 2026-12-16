@@ -21,6 +21,8 @@ Swipe, drag or use the arrow keys to rotate a bead. Switch between **Glue lid**,
 
 [View all 24 designs side by side](preview_collection.png)
 
+**Cord channels** are circular across all three gallery versions. Tiny uses a 1.8 mm diameter and Slim uses 2.0 mm. Print one sample first and check the cord slides through. A horizontal hole may sag slightly at the top.
+
 **First print?** Test the bare tag with your phone before embedding it. Some phones struggle with 6 mm tags. For a two-piece bead, also test the tag through the dry-fitted lid before bonding.
 
 ## Snap lid prototype
@@ -186,7 +188,7 @@ Other symbols: `python nfc_bead.py --tag-d 12 --styles sealed --symbol "@" --cor
 
 - PLA or PETG. PETG survives sweat, sun and wear better.
 - **Avoid metal-filled, "real metal" or carbon-fiber filaments.** They can block NFC. Silk, matte and glitter PLA are fine.
-- The cord hole is teardrop-shaped, so it prints cleanly with **no supports**. Print the bead flat side down.
+- On these older classic models, the cord hole is teardrop-shaped, so it prints cleanly with **no supports**. Print the bead flat side down.
 - Default hole is **2.2 mm**, which fits 0.8–1.2 mm stretch cord. For thicker cord use `--cord-d 3` (and so on).
 
 ## 4. Program the tag

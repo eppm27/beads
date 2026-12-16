@@ -35,7 +35,6 @@ import numpy as np
 from manifold3d import CrossSection, Error, JoinType, Manifold, Mesh64, triangulate
 
 from capy_bead import arc, capy_2d, ellipse
-from nfc_bead import cord_channel
 from nfc_charm import SEG, circle, extrude, rect, snap, write_stl
 from signature_beads import DESIGNS, design, inscribed_r, sleepy_eyes, svg_paths
 
@@ -666,15 +665,18 @@ def build(key, style, p):
 
     pocket_h = snap(p.tag_t + 0.15, L)
     eng, raise_ = snap(p.engrave, L), snap(p.raised, L)
+    # Retain the existing stack height and pause layers. The old roof
+    # allowance now adds plastic above the circular bore.
+    channel_stack = p.cord_d * 1.175
     if style == "pause":
         bottom = snap(p.bottom, L)
-        chan_top = bottom + p.cord_d * 1.35 / 2 + p.cord_d / 2
+        chan_top = bottom + channel_stack
         pocket_z = snap(chan_top + p.mid, L)
         H = pocket_z + pocket_h + snap(eng + p.min_over_tag, L)  # engraving never reaches the tag
     else:
         pocket_z = 0.0
         bottom = pocket_h + snap(p.mid + 0.4, L)
-        chan_top = bottom + p.cord_d * 1.35 / 2 + p.cord_d / 2
+        chan_top = bottom + channel_stack
         H = snap(chan_top + eng + 0.8, L)
 
     if style == "snap":
@@ -683,7 +685,9 @@ def build(key, style, p):
         pocket_z = SNAP_DEPTH
     flat_back = style == "snap" or (style == "glue" and p.lid)
     body = rounded_extrude(outline, H, p.round, bottom=not flat_back)
-    body -= cord_channel(p.cord_d, 80, bottom + p.cord_d / 2)
+    x_min, _, x_max, _ = outline.bounds()
+    bore = Manifold.cylinder(x_max - x_min + 2, p.cord_d / 2, quality=SEG)
+    body -= bore.rotate((0, 90, 0)).translate((x_min - 1, 0, bottom + p.cord_d / 2))
     if style == "pause":
         body -= extrude(circle(pocket_r), pocket_h, pocket_z)
     elif style == "snap":
