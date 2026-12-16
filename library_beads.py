@@ -31,7 +31,8 @@ import json
 import math
 import os
 
-from manifold3d import CrossSection, JoinType, Manifold, OpType
+import numpy as np
+from manifold3d import CrossSection, Error, JoinType, Manifold, Mesh64, triangulate
 
 from capy_bead import arc, ellipse
 from nfc_bead import cord_channel
@@ -292,21 +293,68 @@ PAINT = {  # suggested filament, line paint, blob paint
 
 
 # ------------------------------------------------------------------ builder
-def rounded_extrude(cs, H, R, L, z=0.0, bottom=True):
-    """Extrude with a quarter-round edge of radius R on the top (and bottom), one print layer per step."""
-    n = max(1, int(round(R / L)))
-    parts, z_lo, z_hi = [], z, z + H
-    for i in range(n):
-        d = R - (i + 0.5) * L  # distance into the rounded zone, from the flat face's level
-        inset = R - math.sqrt(max(R * R - d * d, 0.0))
-        layer = cs.offset(-inset, JoinType.Round, quality=SEG)
-        parts.append(extrude(layer, L, z_hi - (i + 1) * L))
+def rounded_extrude(cs, H, R, z=0.0, bottom=True):
+    """Loft nested outlines around a quarter circle, independently of slicer layers."""
+    if R <= 0:
+        return extrude(cs, H, z)
+    if R * (2 if bottom else 1) > H:
+        raise ValueError("Edge radius exceeds available height")
+
+    vertices, faces = [], []
+
+    def ring(paths, height):
+        ids = []
+        for path in paths:
+            ids.append(np.arange(len(vertices), len(vertices) + len(path)))
+            vertices.extend((x, y, height) for x, y in path)
+        return ids
+
+    def surface(paths, ids, flip):
+        if paths:
+            triangles = np.concatenate(ids)[triangulate(paths)]
+            faces.extend(triangles[:, ::-1] if flip else triangles)
+
+    outline = cs.simplify(0.002).to_polygons()
+    low_z, high_z = z + (R if bottom else 0), z + H - R
+    lower = ring(outline, low_z)
+    upper = lower if abs(high_z - low_z) < 1e-8 else ring(outline, high_z)
+    if upper is not lower:
+        for a, b in zip(lower, upper):
+            for j in range(len(a)):
+                faces.extend([(a[j-1], a[j], b[j]), (a[j-1], b[j], b[j-1])])
+
+    # A narrow relief may split near its crown. Triangulate each annulus
+    # using reversed inner boundaries so separate islands close cleanly.
+    if not bottom:
+        surface(outline, lower, True)
+    prev = outline
+    steps = 10
+    for i in range(1, steps + 1):
+        angle = i * math.pi / (2 * steps)
+        # Relief details are softened at 0.5 mm. Limit the horizontal
+        # radius so even narrow details retain their full height.
+        radius = R if bottom else min(R, 0.45)
+        inset = radius * (1 - math.cos(angle))
+        inner = cs.offset(-inset, JoinType.Round, quality=SEG).simplify(0.002).to_polygons()
+        if not inner:
+            break
+        height = R * math.sin(angle)
+        paths = prev + [p[::-1] for p in inner]
+        new_upper = ring(inner, high_z + height)
+        surface(paths, upper + [idx[::-1] for idx in new_upper], False)
+        upper = new_upper
         if bottom:
-            parts.append(extrude(layer, L, z_lo + i * L))
-    core_lo = z_lo + (n * L if bottom else 0)
-    if z_hi - n * L - core_lo > 1e-6:
-        parts.append(extrude(cs, z_hi - n * L - core_lo, core_lo))
-    return Manifold.batch_boolean(parts, OpType.Add)
+            new_lower = ring(inner, low_z - height)
+            surface(paths, lower + [idx[::-1] for idx in new_lower], True)
+            lower = new_lower
+        prev = inner
+    surface(prev, upper, False)
+    if bottom:
+        surface(prev, lower, True)
+    model = Manifold(Mesh64(np.array(vertices), np.array(faces, dtype=np.uint64)))
+    if model.status() != Error.NoError:
+        raise ValueError(model.status())
+    return model
 
 
 def build(key, style, p):
@@ -338,21 +386,22 @@ def build(key, style, p):
         chan_top = bottom + p.cord_d * 1.35 / 2 + p.cord_d / 2
         H = snap(chan_top + eng + 0.8, L)
 
-    body = rounded_extrude(outline, H, p.round, L)
+    body = rounded_extrude(outline, H, p.round)
     body -= cord_channel(p.cord_d, 80, bottom + p.cord_d / 2)
     if style == "pause":
         body -= extrude(circle(pocket_r), pocket_h, pocket_z)
     else:
         body -= extrude(circle(pocket_r), pocket_h + 0.01, -0.01)
     if not blobs.is_empty():
-        body += rounded_extrude(blobs, raise_, raise_, L, z=H, bottom=False)
+        body += rounded_extrude(blobs, raise_, raise_, z=H, bottom=False)
     body -= extrude(lines, eng + raise_ + 1, H - eng)
 
     x0, y0, _, x1, y1, _ = body.bounding_box()
-    thin = lambda cs: (cs - cs.offset(-0.4, JoinType.Round).offset(0.4, JoinType.Round)).area()
-    narrow_gap = lambda cs: (cs.offset(0.4, JoinType.Round).offset(-0.4, JoinType.Round) - cs).area()
-    sharp = (outline - outline.offset(-p.min_r + 0.05, JoinType.Round).offset(p.min_r - 0.05, JoinType.Round)).area()
-    info = dict(size=(round(x1 - x0, 1), round(y1 - y0, 1)), H=round(H + raise_, 1), face=H,
+    # Match the model resolution so coarse offsets do not flag curved edges.
+    thin = lambda cs: (cs - cs.offset(-0.4, JoinType.Round, quality=SEG).offset(0.4, JoinType.Round, quality=SEG)).area()
+    narrow_gap = lambda cs: (cs.offset(0.4, JoinType.Round, quality=SEG).offset(-0.4, JoinType.Round, quality=SEG) - cs).area()
+    sharp = (outline - outline.offset(-p.min_r + 0.05, JoinType.Round, quality=SEG).offset(p.min_r - 0.05, JoinType.Round, quality=SEG)).area()
+    info = dict(size=(round(x1 - x0, 1), round(y1 - y0, 1)), H=round(body.bounding_box()[5], 1), face=H,
                 pause=round(pocket_z + pocket_h, 2), thin=thin(lines), gaps=narrow_gap(lines), sharp=sharp,
                 fits=inscribed_r(outline) >= need - 0.05)
     return body, info, (outline, lines, blobs)

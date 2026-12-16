@@ -130,14 +130,14 @@
         "pause": {
           "w": 11.8,
           "h": 10.5,
-          "t": 5.6,
+          "t": 5.0,
           "file": "pause/lib_frog_pause_6mm.stl",
           "pause": 4.2
         },
         "glue": {
           "w": 12.6,
           "h": 11.2,
-          "t": 5.6,
+          "t": 5.0,
           "file": "glue/lib_frog_glue_6mm.stl",
           "pause": 0.6
         }
@@ -169,14 +169,14 @@
         "pause": {
           "w": 9.5,
           "h": 10.9,
-          "t": 5.6,
+          "t": 5.0,
           "file": "pause/lib_ghost_pause_6mm.stl",
           "pause": 4.2
         },
         "glue": {
           "w": 10.1,
           "h": 11.6,
-          "t": 5.6,
+          "t": 5.0,
           "file": "glue/lib_ghost_glue_6mm.stl",
           "pause": 0.6
         }
@@ -403,14 +403,14 @@
         "pause": {
           "w": 10.7,
           "h": 10.5,
-          "t": 5.6,
+          "t": 5.0,
           "file": "pause/lib_cat_pause_6mm.stl",
           "pause": 4.2
         },
         "glue": {
           "w": 11.4,
           "h": 11.2,
-          "t": 5.6,
+          "t": 5.0,
           "file": "glue/lib_cat_glue_6mm.stl",
           "pause": 0.6
         }
@@ -520,14 +520,14 @@
         "pause": {
           "w": 13.6,
           "h": 13.4,
-          "t": 5.6,
+          "t": 5.0,
           "file": "pause/lib_heart_pause_6mm.stl",
           "pause": 4.2
         },
         "glue": {
           "w": 14.5,
           "h": 14.3,
-          "t": 5.6,
+          "t": 5.0,
           "file": "glue/lib_heart_glue_6mm.stl",
           "pause": 0.6
         }

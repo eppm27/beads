@@ -41,7 +41,7 @@ h1 span{color:#cf3766}
 .seg button[aria-pressed=true]{background:var(--ink);color:white}
 .seg button:hover:not([aria-pressed=true]){background:#fff9}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.card,.step,dialog{border:1px solid var(--line);background:white;border-radius:23px;box-shadow:0 4px 0 #43261208}
+.card,dialog{border:1px solid var(--line);background:white;border-radius:23px;box-shadow:0 4px 0 #43261208}
 .card{position:relative;transition:transform .2s;overflow:hidden}
 .card:hover{transform:translateY(-4px)}
 .open{display:block;width:100%;text-align:left}
@@ -52,18 +52,12 @@ h1 span{color:#cf3766}
 .meta strong,h3{font:580 22px Fredoka}
 .dots{display:flex;padding-left:6px}
 .dots i,.sw i{display:inline-block;width:19px;height:19px;border-radius:50%;border:1px solid #42203322;box-shadow:0 0 0 2px white;margin-left:-2px}
-.band{padding:50px 0;margin-top:40px}
-.alt{background:#fff0ed}
-.step{padding:23px;min-width:0;overflow-wrap:anywhere}
-.step b{display:block;font:550 24px Fredoka;color:var(--accent);margin-bottom:10px}
-.step ul{padding-left:18px}
-.step li{margin:8px 0}
-.steps,.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px;margin-top:24px}
-.note,.step p,dialog p{color:var(--soft)}
+.grid{margin-bottom:48px}
+dialog p{color:var(--soft)}
 dialog{padding:0;width:min(94%,460px);color:inherit}
 dialog::backdrop{background:#27152380}
 .details{padding:24px}
-.sw{display:flex;gap:15px;font-size:14px}
+.sw{margin-top:16px;display:flex;gap:15px;font-size:14px}
 .sw i{vertical-align:middle;margin-right:6px}
 .download{border-top:1px solid var(--line);padding:14px 0;gap:10px}
 .download small{display:block;color:var(--soft)}
@@ -102,9 +96,9 @@ dialog .plate{height:165px}
 :root{--line:#594250;--soft:#dac1cc;--card:#392734}
 body{background:#231b22;color:#fff3ec}
 .hero,.plate,.heart,.seg,.download a,.pill,.close{color:var(--ink)}
-.card,.step,dialog{background:var(--card)}
-.alt{background:#2d202a}
-.step b,nav a:first-child,nav a:hover{color:#ff96b4}
+.card,dialog{background:var(--card)}
+
+nav a:first-child,nav a:hover{color:#ff96b4}
 .download a{background:#ffe1e8}
 .download a:hover{color:white}
 }
@@ -130,14 +124,14 @@ body{background:#231b22;color:#fff3ec}
 <header class="wrap">
 <a class="logo" href="#"><svg width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true">
 <g fill="#ff769d"><circle id="petal" cy="-11" r="8.5"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/></g><circle r="7" fill="#ffdf69"/></svg>Beadbox</a>
-<nav><a href="#gallery">Gallery</a><a href="#print">Print guide</a><a href="#nfc">NFC tips</a></nav>
+<nav><a href="#gallery">Gallery</a><a href="https://github.com/eppm27/beads#start-with-the-gallery">Print guide ↗</a></nav>
 <button id="saved" class="pill" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><use href="#heartIcon"/></svg>Saved <span id="total">0</span></button>
 </header>
 <main>
 <div class="wrap">
 <section class="hero">
 <div class="copy"><h1>NFC bracelet<br><span>beads</span></h1>
-<p>3D print a bead, add an NFC tag and share your favourite link with a tap.</p></div>
+<p>Print a bead, add an NFC tag and share a link with a tap.</p></div>
 <svg id="strand" viewBox="0 0 640 340" role="group" aria-label="Explore beads on a bracelet"></svg>
 </section>
 <section id="gallery">
@@ -155,42 +149,6 @@ body{background:#231b22;color:#fff3ec}
 <p id="empty" hidden>No saved beads in this size yet. Select a heart in the gallery to save a bead.</p>
 </section></div>
 <dialog aria-labelledby="name"></dialog>
-<section class="band alt" id="print">
-  <div class="wrap">
-    <h2>Two ways to fit the tag</h2>
-    <div class="two">
-      <div class="step"><b>Glue-in · no pause</b><h3>Safest for a first visit</h3><p>A round recess sits on the back of the bead. Print it like any other model, then glue the tag in at home and seal it with a drop of UV resin, clear nail polish or a round sticker. Tap the back of the bead with the phone. Its side walls are 0.3 mm thicker so the rim around the recess stays strong. Files: <code>stl_tiny/glue/</code> or <code>stl_slim/glue/</code></p></div>
-      <div class="step"><b>Pause · sealed inside</b><h3>Hidden tag, ask first</h3><p>The tag ends up inside the bead. In Cura choose Extensions → Post Processing → Modify G-Code → Add a script → <em>Pause at height</em>, and set it to <strong id="pz"></strong>. Check the preview: the pocket should still be open on the layer before the pause. When it pauses, press the sticker flat into the pocket and resume. Files: <code>stl_tiny/pause/</code> or <code>stl_slim/pause/</code></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>At the library</h2>
-    <p class="lead">The Learning Space at The Connection, Rhodes runs free self-led Open Maker sessions. You run the printer yourself with a facilitator in the room.</p>
-    <div class="steps">
-      <div class="step"><b>Before you go</b><ul><li>Be 16+ with a full library membership (free to join)</li><li>Do a facilitator-led Open Maker Workshop and the Safety Induction</li><li>Book a session on Humanitix: Mondays and Thursdays, 6–8pm</li><li>Wear enclosed shoes</li><li>Bring the STL files on a USB stick</li></ul></div>
-      <div class="step"><b>Ask the facilitator</b><ul><li>Which filament colours do you have today?</li><li>Can I add a pause to put an NFC sticker in?</li><li>Is there a time limit per print or per session?</li><li>Can I fit several beads on one plate?</li><li>Is it OK to swap filament mid-print?</li></ul></div>
-      <div class="step"><b>Cura settings</b><ul><li>Layer height 0.2 mm, and initial layer 0.2 mm too</li><li>No supports: the cord hole is teardrop-shaped</li><li>Flat side down, as the file loads</li><li>Infill around 20%, 3 walls (the slim beads are small, so the walls do most of the work)</li><li>Skip the brim if you can. If you use one, trim it off fully and sand the edge</li></ul></div>
-      <div class="step"><b>Finish at home</b><ul><li>Fill engraved lines with a fine paint pen, then wipe the surface with a damp cloth so paint stays only in the grooves</li><li>Dab the raised bits</li><li>Run a fingertip round each bead and sand any rough bit with fine sandpaper (400+ grit)</li><li>Add a clear coat so paint survives the bracelet's life</li><li>Write and test the link before sealing the tag</li></ul></div>
-    </div>
-    <p class="note">Session details are from the City of Canada Bay Open Maker pages. The 2026 sessions are listed up to 17 December and the library closes over Christmas, so check the 2027 dates and printer details when you book: 9911 6332. Print time is a rough guess, about 20–40 minutes a bead. Cura's estimate is the real number.</p>
-  </div>
-</section>
-
-<section class="band alt">
-  <div class="wrap">
-    <h2 id="nfc">Program your NFC tag</h2>
-    <div class="steps">
-      <div class="step"><h3>Write a link</h3><p>Use a free app like NFC Tools. A URL works on iPhone and Android, and an Instagram or LinkedIn profile opens straight in its app.</p></div>
-      <div class="step"><h3>Test before sealing</h3><p>Write and tap-test the bare tag first, so a dud never ends up glued or printed in.</p></div>
-      <div class="step"><h3>Gift it unlocked</h3><p>Each friend writes their own link. When it's final, set a password or lock it so nobody else can rewrite it.</p></div>
-      <div class="step"><h3>Tags that fit</h3><p>Round NTAG213 or NTAG215 stickers: 6 mm across (up to about 0.45 mm thick) for tiny beads, 10 mm for slim. 6 mm tags only read when the phone almost touches the exact NFC spot, and some phones can't read them at all, so tap-test a bare one on your phone and a friend's before buying a pack.</p></div>
-    </div>
-  </div>
-</section>
-
 </main>
 <script>
 const sets = {tiny: __TINY__, slim: __SLIM__};
@@ -231,7 +189,7 @@ function details(d) {
   modal.innerHTML = plate(d) + `
     <button class="close" aria-label="Close" autofocus>✕</button>
     <div class="details"><h2 id="name">${esc(d.title)}</h2>
-    <p>${esc(d.idea)}</p>
+
     <div class="sw">${swatches(d,true)}</div>
     <p>For a ${tag} mm tag · Width × height × thickness</p>
     ${['glue','pause'].map(key => {
@@ -325,9 +283,6 @@ function strand() {
 function render(){
   grid();
   strand();
-  const tag = size==='tiny'?6:10;
-  const pz = sets[size][0].sizes[tag].pause.pause;
-  $('pz').textContent = `${(pz+.1).toFixed(1)} mm for ${size} beads (the pocket ends at ${pz} mm with 0.2 mm layers)`;
 }
 document.querySelectorAll('.seg button').forEach(btn=>btn.onclick=()=>{
   for(const other of btn.parentNode.children) other.setAttribute('aria-pressed',other===btn);
