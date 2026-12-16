@@ -34,7 +34,7 @@ import os
 import numpy as np
 from manifold3d import CrossSection, Error, JoinType, Manifold, Mesh64, triangulate
 
-from capy_bead import arc, ellipse
+from capy_bead import arc, capy_2d, ellipse
 from nfc_bead import cord_channel
 from nfc_charm import SEG, circle, extrude, rect, snap, write_stl
 from signature_beads import DESIGNS, design, inscribed_r, sleepy_eyes, svg_paths
@@ -71,13 +71,16 @@ def berry(w):
     inside = body.offset(-1.6, JoinType.Round, quality=SEG)
     keep_out = leaves.offset(0.8, JoinType.Round, quality=SEG)
     seeds = CrossSection()
-    for row, y in enumerate((2.6, -0.6, -3.8, -6.8, -9.4)):
+    for row, y in enumerate((1.75, -1.65, -5.05, -8.45)):
         for i in range(-4, 5):
             x = i * 3.1 + (1.55 if row % 2 else 0)
-            s = ellipse(0.62, 0.92, x, y, -12 if x > 0 else 12)
+            s = ellipse(0.75, 1.04, x, y, -12 if x > 0 else 12)
             if (s - inside).area() < 1e-6 and (s ^ keep_out).area() < 1e-6:
                 seeds += s
-    return outline, seeds, leaves
+    crown = ellipse(1.55, 2.8, 0, 6.6)
+    for side in (-1, 1):
+        crown += ellipse(1.45, 3.85, side*3.24, 5.95, side*64)
+    return outline, seeds, crown
 
 
 @design("donut", "Sprinkle donut", ("#e0a96d", "#5b3a29", "#f9a8c9"),
@@ -87,9 +90,9 @@ def donut(w):
     pts = []
     for i in range(240):
         a = 2 * math.pi * i / 240
-        r = 8.0 + 0.55 * math.sin(7 * a)
+        r = 8.0 + 0.82 * math.sin(7 * a)
         pts.append((r * math.cos(a), r * math.sin(a)))
-    frosting = CrossSection([pts]) - circle(3.9)
+    frosting = CrossSection([pts]) - circle(3.55)
     sprinkles = circle(2.4)  # the hole, as a dimple (the tag sits right under it)
     for r, a, t in ((5.5, 20, 30), (6.7, 68, -40), (5.3, 115, 80), (6.8, 160, 10), (5.6, 205, -60),
                     (6.7, 250, 45), (5.4, 295, -15), (6.6, 338, 70)):
@@ -99,15 +102,35 @@ def donut(w):
     return outline, sprinkles, frosting
 
 
+def library_cloud(w):
+    _, face, blush = DESIGNS["cloud"]["fn"](w)
+    outline = circle(7.1, -.9, 3.3) + ellipse(8.8, 6.3, 0, -2.2)
+    for side in (-1, 1):
+        outline += circle(5.7, side * 7.5, -1.25)
+    return outline + circle(8.9), face, blush
+
+
+def library_capybara(w):
+    _, face, _ = capy_2d(1, w)
+    head = _hull(ellipse(10.1, 6.8, 0, -3.4), ellipse(8.7, 7.4, 0, 1.4))
+    ears = _pair(2.05, 6.45, 7.8)
+    fruit = circle(3.55, 0, 10.35)
+    # Keep the citrus round and bring the muzzle up onto the flat face.
+    return head + ears + fruit, (face ^ rect(-15, -15, 15, 8)).translate((0, .8)), circle(2.55, 0, 10.35)
+
+
+LIBRARY_SHAPES = {"cloud": library_cloud, "capybara": library_capybara}
+
+
 @design("bao", "Sleepy bao", ("#fbf7f0", "#3b2f2a", "#f4a7b9"),
         "Soft, squishy, a little bit sleepy. Food page or just your socials.")
 def bao(w):
     dome = ellipse(10.4, 9.0, 0, -1.4) ^ rect(-20, -8.4, 20, 20)
-    knot = circle(2.0, 0, 7.6)
+    knot = ellipse(2.35, 1.75, 0, 7.55)
     outline = dome + knot
     pleats = CrossSection()
     for s in (-1, 1):
-        pleats += stroke_path(bezier((s * 2.5, 4.7), (s * 3.3, 3.9), (s * 3.9, 2.7)), w)
+        pleats += stroke_path(bezier((s * 1.95, 5.25), (s * 3.65, 4.45), (s * 4.45, 2.2)), w)
     pleats += stroke_path([(0, 5.0), (0, 3.0)], w)
     face = sleepy_eyes(3.3, -1.4, 1.05, w) + arc(0, -3.4, 0.75, 200, 340, w)
     blush = ellipse(1.3, 0.8, -5.7, -3.2) + ellipse(1.3, 0.8, 5.7, -3.2)
@@ -163,33 +186,36 @@ def clover(w):
 @design("daisy", "Daisy", ("#ffffff", "#e0a100", "#ffd23f"),
         "Fresh and sunny. Garden page, photo diary or a happy link.")
 def daisy(w):
-    petals = sum((ellipse(2.5, 3.9, *_polar(8.0, a), a - 90) for a in range(90, 450, 45)), CrossSection())  # 8 long petals
-    return petals + circle(7.6), CrossSection(), circle(3.6)
+    petals = sum((ellipse(2.88, 4.4, *_polar(8.2, a), a - 90) for a in range(90, 450, 45)), CrossSection())  # 8 long petals
+    return petals + circle(8.05), CrossSection(), circle(4.4)
 
 
 @design("egg", "Fried egg", ("#ffffff", "#e08a00", "#ffc83d"),
         "Sunny side up. Brunch spot, recipe blog or a morning playlist.")
 def egg(w):
-    return ellipse(10.6, 8.2, 0, 0, -12), CrossSection(), circle(3.9, 1.4, 0.8)  # smooth oval white, yolk a little off-centre
+    # Uneven, gently spreading edge of a pan-fried white.
+    edge = []
+    for a in np.linspace(0, math.tau, 256, endpoint=False):
+        r = 1 + .084*math.sin(3*a+.3) + .06*math.cos(5*a-.4) + .035*math.sin(7*a)
+        edge.append((10.8*r*math.cos(a), 9.4*r*math.sin(a)))
+    return CrossSection([edge]), CrossSection(), circle(4.7, 1.32, .45)
 
 
 @design("rice", "Onigiri", ("#ffffff", "#1f2a24", "#1f2a24"),
         "Rice ball. Food account, bento blog or a snack-run link.")
 def rice(w):
     tri = _hull(circle(5.4, 0, 6.6), circle(5.6, -7.0, -5.2), circle(5.6, 7.0, -5.2))
-    nori = CrossSection.square((7.6, 7.0)).translate((-3.8, -11.4))
+    nori = CrossSection.square((8.4, 8.2)).translate((-4.2, -11.4))
     return tri, _pair(1.05, 3.0, 0.2), nori
 
 
 @design("shroom", "Mushroom", ("#e5484d", "#ffffff", "#ffffff"),
         "Cottagecore. Forest walks, plant shop or your craft account.")
 def shroom(w):
-    # the tag sits in the middle of the cap; the stem hangs below it
-    cap = ellipse(11.8, 13.6, 0, -5.0) ^ CrossSection.square((30, 20)).translate((-15, -5.0))
-    stem = _hull(circle(3.4, -3.2, -9.1), circle(3.4, 3.2, -9.1), CrossSection.square((13.0, 1.0)).translate((-6.5, -6.0)))
-    spots = circle(1.8, -6.0, 1.1) + circle(2.0, 0, 4.5) + circle(1.8, 6.0, 1.1)
-    stem_paint = stem ^ CrossSection.square((30, 20)).translate((-15, -25.7))  # raised white stem, just clear of the cap
-    return cap + stem, CrossSection(), spots + stem_paint
+    cap = ellipse(12.3, 12.2, 0, -3.5) ^ rect(-15, -4.4, 15, 15)
+    stem = _hull(ellipse(5.8, 3.7, 0, -10.2), circle(4.6, 0, -4.5))
+    spots = _pair(1.9, 6.6, -.3) + circle(2.55, 0, 4.3)
+    return cap + stem + circle(7.8), CrossSection(), spots + (stem ^ rect(-15, -20, 15, -4.9))
 
 
 @design("cat", "Black cat", ("#2b2b30", "#ffd84d", "#ffd84d"),
@@ -204,26 +230,34 @@ def cat(w):
 @design("heart", "Locked heart", ("#ff8fab", "#7a1f3d", "#ffffff"),
         "Heart-shaped padlock: tap to unlock. Contact card for someone you like, or your main link.")
 def heart(w):
-    body = _hull(circle(7.2, -4.6, 2.2), circle(2.8, 0, -11.2)) + _hull(circle(7.2, 4.6, 2.2), circle(2.8, 0, -11.2))
-    keyhole = circle(1.7, 0, 1.4) + _hull(circle(0.8, 0, 1.0), circle(1.1, 0, -3.6))
+    tip = circle(3.2, 0, -10.3)
+    body = _hull(circle(6.65, -5.7, 3.8), tip) + _hull(circle(6.65, 5.7, 3.8), tip)
+    keyhole = circle(2.1, 0, 1.5) + _hull(circle(.82, 0, 1), circle(1.25, 0, -3.1))
     return body, keyhole, CrossSection()
 
 
 @design("paw", "Paw", ("#f5e6d3", "#a0522d", "#f7a1b5"),
         "Toe beans. Pet account, adoption link or a vet-clinic card.")
 def paw(w):
-    pad = _hull(circle(7.2, 0, 0.2), circle(4.6, -5.2, -3.2), circle(4.6, 5.2, -3.2))  # the big pad holds the tag
-    toes = [(*_polar(8.8, a), r) for a, r in ((160, 2.6), (118, 2.8), (62, 2.8), (20, 2.6))]
-    outline = pad + sum((circle(r, x, y) for x, y, r in toes), CrossSection())  # four toes peeking over the pad
-    beans = pad.offset(-1.4, JoinType.Round, quality=SEG) + sum((circle(r - 0.8, x, y) for x, y, r in toes), CrossSection())
-    return outline, CrossSection(), beans - pad.offset(-0.2, JoinType.Round, quality=SEG) + pad.offset(-1.4, JoinType.Round, quality=SEG)
+    # Four splayed ovals surround a smaller, double-lobed palm.
+    palm = _hull(circle(4.5, 0, -1), circle(3.6, -3.3, -4.4), circle(3.6, 3.3, -4.4))
+    outline = palm + circle(7.4)
+    beans = CrossSection()
+    for side in (-1, 1):
+        for x, y, tilt in [(3.35, 8.5, -10), (8.7, 3.3, -28)]:
+            outline += ellipse(3.45, 4.45, side*x, y, side*tilt)
+            beans += ellipse(1.95, 2.75, side*x, y, side*tilt)
+        beans += _hull(circle(3.2, 0, -0.3), circle(2.85, side*2.9, -3.9))
+    beans += ellipse(2.5, 2.1, 0, -4.05)
+    return outline, CrossSection(), beans
 
 
-@design("avocado", "Avocado", ("#7cb342", "#3b2a20", "#8d5a3b"),
+@design("avocado", "Avocado", ("#488844", "#724125", "#d8ec82"),
         "Good fats only. Brunch spot, health blog or a smoothie menu.")
 def avocado(w):
-    body = _hull(circle(9.2, 0, -1.6), circle(6.4, 0, 6.0))
-    return body, _pair(1.0, 2.6, 4.4), circle(3.9, 0, -2.6)
+    body = _hull(circle(9.2, 0, -2.2), circle(6.1, 0, 6.1))
+    flesh = body.offset(-1.95, JoinType.Round, quality=SEG)
+    return body, _pair(1.05, 2.55, 4.1) + circle(4.1, 0, -3.0), flesh
 
 
 EXTRA_TINY = ["clover", "daisy", "egg", "rice", "shroom", "cat", "heart", "paw", "avocado"]
@@ -248,12 +282,11 @@ def _pair(r, dx, y):
 
 
 def _tiny_berry(w):
-    """Leafy cap across the whole top (rounded leaf tips hanging down) + seeds in the classic 3-over-2 pattern."""
     outline = _outline("berry")
-    cap = outline ^ CrossSection.square((30, 20)).translate((-15, 4.6))
-    cap += sum((circle(1.9, x, 4.4 - 0.25 * abs(x)) for x in (-6.0, -3.0, 0.0, 3.0, 6.0)), CrossSection())
-    seeds = sum((ellipse(0.95, 1.25, x, y) for x, y in ((-4.4, -0.6), (0, -0.6), (4.4, -0.6), (-2.2, -5.0), (2.2, -5.0))),
-                CrossSection())
+    cap = ellipse(1.7, 2.9, 0, 5.55)
+    for side in (-1, 1):
+        cap += ellipse(1.65, 3.55, 3.1*side, 5.6, 61*side)
+    seeds = _eyes(.96, 1.35, 4.4, -.55) + ellipse(.96, 1.35, 0, -.55) + _eyes(.96, 1.35, 2.2, -5.2)
     return outline, seeds, cap
 
 
@@ -269,7 +302,7 @@ TINY = {
     "donut": lambda w: (_outline("donut"), circle(2.6), DESIGNS["donut"]["fn"](1.0)[2]),  # icing + hole
     "frog": lambda w: (_outline("frog"), _pair(1.2, 5.6, 6.0), CrossSection()),  # just the two eyes in the bumps
     "ghost": lambda w: (_outline("ghost"), _eyes(0.95, 1.3, 3.0, 1.0), CrossSection()),  # just two eyes
-    "penguin": lambda w: (_outline("penguin"), _pair(1.0, 2.6, 4.6), ellipse(5.0, 5.9, 0, -3.6)),  # two eye dots + low oval tummy
+    "penguin": lambda w: (_outline("penguin"), _pair(1.0, 2.6, 3.65) + ellipse(1.35, .95, 0, .8), penguin(w)[2]),
 }
 TINY.update({k: DESIGNS[k]["fn"] for k in EXTRA_TINY})
 
@@ -279,7 +312,7 @@ TINY_KEEP = ["clover", "berry", "donut", "frog", "ghost", "penguin", "daisy", "e
              "avocado", "heart"]
 TINY_TITLE = {"donut": "Iced donut", "ghost": "Little ghost"}
 TINY_IDEA = {"frog": "Hop over to my profile. Two eyes on top and it's a frog."}
-TINY_PAINT = {"penguin": ("#37465a", "#ffffff", "#ffffff")}  # eyes and tummy share one white paint pen
+TINY_PAINT = {"penguin": ("#37465a", "#252337", "#ffffff")}
 PAINT = {  # suggested filament, line paint, blob paint
     "capybara": ("#c08a5b", "#2e211a", "#f5a524"),
     "frog": ("#8cc66d", "#22311d", "#f4a7b9"),
@@ -361,7 +394,7 @@ def build(key, style, p):
     L = p.layer
     pocket_r = p.tag_d / 2 + p.clear
     need = pocket_r + p.wall
-    fn = TINY[key] if p.tiny else DESIGNS[key]["fn"]
+    fn = TINY[key] if p.tiny else LIBRARY_SHAPES.get(key, DESIGNS[key]["fn"])
     k = need / inscribed_r(fn(1.0)[0])
     for _ in range(3):  # softening can nibble the outline, so re-check the tag still fits
         outline, lines, blobs = (cs.scale((k, k)) for cs in fn(p.stroke / k))
@@ -449,7 +482,12 @@ def main():
                 entry["sizes"].setdefault(f"{tag_d:g}", {})[style] = dict(w=i["size"][0], h=i["size"][1], t=i["H"],
                                                                           file=f"{style}/{name}", pause=i["pause"])
                 if "svg" not in entry:  # preview from the first size/style built
-                    entry["svg"] = dict(body=svg_paths(outline), lines=svg_paths(lines), blobs=svg_paths(blobs))
+                    x0, y0, x1, y1 = outline.bounds()
+                    entry["bbox"] = [round(v, 2) for v in (x0, -y1, x1, -y0)]
+                    entry["svg"] = {
+                        name: svg_paths(shape.simplify(0.008))
+                        for name, shape in (("body", outline), ("lines", lines), ("blobs", blobs))
+                    }
         gallery.append(entry)
     if p.gallery:
         with open(p.gallery, "w", encoding="utf-8") as f:

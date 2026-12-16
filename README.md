@@ -15,28 +15,30 @@ Choose a **tag diameter**, then select a bead to see its dimensions, paint colou
 | Tiny | 6 mm | 14 | [Glue-in files](stl_tiny/glue) | [Pause files](stl_tiny/pause) |
 | Slim | 10 mm | 8 | [Glue-in files](stl_slim/glue) | [Pause files](stl_slim/pause) |
 
+[View all 22 designs side by side](preview_collection.png)
+
 **First print?** Test the bare tag with your phone before embedding it. Some phones struggle with 6 mm tags. The glue-in version lets you finish the print before fitting the tag.
 
 ## Tiny beads for a 6 mm tag
 
 These 14 designs use rounded outlines and small painted details, such as strawberry seeds and donut icing.
 
-| Design | Pause version (w × h × thick) | Glue-in version |
+| Design | Pause version (W × H × T, mm) | Glue-in version (mm) |
 |---|---|---|
-| Iced donut | 8.9 × 8.9 × 5.6 mm | 9.5 × 9.5 × 5.6 mm |
+| Iced donut | 8.9 × 8.9 × 5.6 | 9.5 × 9.5 × 5.6 |
 | Little ghost | 9.5 × 10.9 × 5.0 | 10.1 × 11.6 × 5.0 |
-| Strawberry (raised leafy cap across the top) | 11.2 × 11.3 × 5.6 | 12.0 × 12.1 × 5.6 |
+| Strawberry (raised leafy cap across the top) | 11.2 × 11.3 × 5.6 | 12.0 × 12.0 × 5.6 |
 | Round penguin | 11.2 × 11.3 × 5.6 | 11.9 × 12.1 × 5.6 |
 | Pond frog | 11.8 × 10.5 × 5.0 | 12.6 × 11.2 × 5.0 |
-| Paw (paw-shaped, raised pink pad + toe beans) | 13.2 × 11.2 × 5.6 | 14.1 × 11.9 × 5.6 |
-| Avocado (two eyes, raised pit) | 9.5 × 12.0 × 5.6 | 10.1 × 12.8 × 5.6 |
-| Fried egg (smooth oval, raised yolk) | 11.4 × 9.0 × 5.6 | 12.2 × 9.6 × 5.6 |
+| Paw (four oval toes and a raised pad) | 14.9 × 12.6 × 5.6 | 15.9 × 13.4 × 5.6 |
+| Avocado (raised flesh, recessed pit) | 9.8 × 12.5 × 5.6 | 10.4 × 13.4 × 5.6 |
+| Fried egg (wavy white, raised yolk) | 12.4 × 10.2 × 5.6 | 13.2 × 10.9 × 5.6 |
 | Daisy (8 long petals, raised centre) | 13.9 × 13.9 × 5.6 | 14.9 × 14.9 × 5.6 |
-| Mushroom (raised spots + raised white stem) | 12.7 × 11.4 × 5.6 | 13.6 × 12.2 × 5.6 |
+| Mushroom (raised spots + raised white stem) | 14.0 × 12.9 × 5.6 | 15.0 × 13.8 × 5.6 |
 | Black cat (smooth head, yellow eyes) | 10.7 × 10.5 × 5.0 | 11.4 × 11.2 × 5.0 |
 | Onigiri (two eyes, raised nori) | 12.7 × 11.5 × 5.6 | 13.5 × 12.2 × 5.6 |
 | Four-leaf clover (no stem, four raised leaves) | 13.5 × 13.5 × 5.6 | 14.4 × 14.4 × 5.6 |
-| Locked heart (engraved keyhole) | 13.6 × 13.4 × 5.0 | 14.5 × 14.3 × 5.0 |
+| Locked heart (engraved keyhole) | 15.2 × 14.7 × 5.0 | 16.2 × 15.7 × 5.0 |
 
 - **Tag:** 6 mm round NTAG213, up to about 0.45 mm thick. These only read when the phone almost touches the exact NFC spot (top back on iPhone, varies on Android), and some phones can't read them at all. Tap-test a bare tag on your phone and a friend's **before** buying a pack.
 - **Cord hole:** 1.8 mm, fits embroidery floss or 0.8 mm stretch cord. Not 1 mm cord.
@@ -48,16 +50,16 @@ These 14 designs use rounded outlines and small painted details, such as strawbe
 
 `stl_slim/pause/` and `stl_slim/glue/`. Eight rounded designs, made as small as a 10 mm tag allows, for a friendship bracelet. The gallery page `bead_gallery.html` shows these.
 
-| Design | Pause version (w × h × thick) | Glue-in version |
+| Design | Pause version (W × H × T, mm) | Glue-in version (mm) |
 |---|---|---|
-| Sprinkle donut | 12.9 × 12.9 × 7.0 mm | 13.5 × 13.5 × 6.6 mm |
-| Sleepy capybara | 12.9 × 18.4 × 7.0 | 13.5 × 19.3 × 6.6 |
+| Sprinkle donut | 12.9 × 12.9 × 7.0 | 13.5 × 13.5 × 6.6 |
+| Sleepy capybara | 14.7 × 17.5 × 7.0 | 15.4 × 18.3 × 6.6 |
 | Shy ghost | 13.7 × 15.8 × 7.0 | 14.4 × 16.5 × 6.6 |
 | Strawberry | 16.3 × 16.4 × 7.0 | 17.1 × 17.2 × 6.6 |
 | Round penguin | 16.2 × 16.4 × 7.0 | 16.9 × 17.2 × 6.6 |
 | Pond frog | 17.1 × 15.2 × 7.0 | 17.9 × 15.9 × 6.6 |
-| Sleepy bao | 17.4 × 15.1 × 7.0 | 18.2 × 15.8 × 6.6 |
-| Sleepy cloud | 18.8 × 13.9 × 7.0 | 19.6 × 14.6 × 6.6 |
+| Sleepy bao | 17.3 × 14.8 × 7.0 | 18.2 × 15.4 × 6.6 |
+| Sleepy cloud | 19.1 × 14.0 × 7.0 | 20.0 × 14.6 × 6.6 |
 
 - **What changed from the regular library edition:** side walls are 1.2 mm (1.5 mm on the glue-in version, so the rim around the back recess stays strong), the cord hole is 2.0 mm (fits about 1 mm stretch cord or embroidery floss), the edge rounding is 0.8 mm, and the engraved lines are 0.9 mm wide.
 - **Pause version:** in Cura, *Pause at height* at **5.3 mm**. The tag pocket ends at 5.2. Check the preview.
