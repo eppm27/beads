@@ -10,6 +10,8 @@ Print a bracelet bead, tuck a round NFC tag inside and tap it with a phone to sh
 
 Choose a **tag diameter**, then select a bead to see its dimensions, paint colours and STL files. Hearts save favourites in your browser.
 
+Swipe, drag or use the arrow keys to rotate a bead. Switch between **Glue-in** and **Sealed** to inspect the print geometry. **Inside** shows an illustrative gold NFC tag and teal cord. These are separate parts you supply. The viewer embeds the models for offline use.
+
 | Collection | Tag | Designs | Glue in after printing | Pause during printing |
 | --- | --- | ---: | --- | --- |
 | Tiny | 6 mm | 14 | [Glue-in files](stl_tiny/glue) | [Pause files](stl_tiny/pause) |
@@ -177,4 +179,4 @@ A sealed bead prints its own pause height in the output, so use that number if y
 
 ## Editing the gallery
 
-Edit `gallery_template.html` and run `python3 build_gallery.py` from the repository root. The script checks the referenced STL paths and embeds the previews from `tiny.json` and `slim.json` along with the local Fredoka and Nunito fonts. Font licences are in [fonts](fonts). Commit the regenerated `bead_gallery.html` alongside your changes.
+Edit `gallery_template.html` or `viewer.js` and run `python3 build_gallery.py` from the repository root. The script checks the referenced STL paths and packs the STL triangles at 0.001 mm precision and embeds the previews from `tiny.json` and `slim.json` along with the local Fredoka and Nunito fonts. Font licences are in [fonts](fonts). Commit the regenerated `bead_gallery.html` alongside your changes.

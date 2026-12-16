@@ -103,6 +103,22 @@ nav a:first-child,nav a:hover{color:#ff96b4}
 .download a{background:#ffe1e8}
 .download a:hover{color:white}
 }
+
+.viewer{color:var(--ink);text-align:center;padding:8px 0 12px}
+.viewer canvas{display:block;width:min(100%,340px,46vh);height:auto;margin:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 6px 4px #39273229)}
+.viewer canvas:active{cursor:grabbing}
+.viewer canvas:focus-visible{outline-offset:-4px}
+.hint{font-size:13px;font-weight:800;display:block;margin-bottom:7px}
+.views,.versions{display:flex;justify-content:center;gap:4px}
+.views button,.versions button{font-size:13px;padding:7px 11px;background:#ffffffb0;color:var(--ink);border-radius:22px}
+.views button[aria-pressed=true],.versions button[aria-pressed=true]{background:var(--ink);color:white}
+.versions{justify-content:flex-start;margin-bottom:12px}
+.versions button{background:#f5ede9}
+.details{padding:16px 22px 9px}
+.details p,.sw{margin:10px 0}
+.details p{font-size:14px}
+.download{padding:10px 0}
+@media(max-width:380px){.views button{padding:7px 8px}.details{padding:12px}}
 </style>
 </head>
 <body>
@@ -184,12 +200,24 @@ function swatches(d, labels=false) {
   return d.colors.map((color,i) => i && !d.svg[['body','lines','blobs','seeds'][i]] ? '' :
     `<span><i style="background:${color}" title="${names[i]} ${color}"></i>${labels?names[i]:''}</span>`).join('');
 }
+__VIEWER__
 function details(d) {
   const tag = size==='tiny' ? 6 : 10;
   const models = d.sizes[tag];
-  modal.innerHTML = plate(d) + `
+  modal.innerHTML = `
+    <div class="viewer" style="background:${palettes[sets[size].indexOf(d)%6]}">
+      <canvas width="840" height="580" tabindex="0" aria-label="${esc(d.title)} 3D preview. Drag or use arrow keys to rotate."></canvas>
+      <span class="hint" aria-live="polite">Swipe or drag to rotate</span>
+      <div class="views" role="group" aria-label="Camera view">
+        ${['Front','Side','Back','Inside'].map(v=>`<button data-view="${v.toLowerCase()}" aria-pressed="false">${v}</button>`).join('')}
+      </div>
+    </div>
     <button class="close" aria-label="Close" autofocus>✕</button>
-    <div class="details"><h2 id="name">${esc(d.title)}</h2>
+    <div class="details">
+    <div class="versions" role="group" aria-label="Model preview">
+      <button data-model="glue">Glue-in</button><button data-model="pause">Sealed</button>
+    </div>
+    <h2 id="name">${esc(d.title)}</h2>
 
     <div class="sw">${swatches(d,true)}</div>
     <p>For a ${tag} mm tag · Width × height × thickness</p>
@@ -199,8 +227,10 @@ function details(d) {
         <small>${m.w} × ${m.h} × ${m.t} mm</small></div>
         <a href="stl_${size}/${esc(m.file)}" download aria-label="Download ${key} STL">STL ↓</a></div>`;
     }).join('')}</div>`;
-  modal.querySelector('button').onclick = () => modal.close();
+  modal.querySelector('.close').onclick = () => modal.close();
   modal.showModal();
+  modal.scrollTop=0;
+  mountViewer(d,models,tag);
 }
 modal.onclick = e => { if(e.target===modal) modal.close(); };
 
