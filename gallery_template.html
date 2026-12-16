@@ -184,9 +184,12 @@ function bead(d) {
   const [base,line,top] = raw ? ['#fff5e6','#c4b8a8','#fff6e9'] : d.colors;
   const path = (shape, color) => shape ? `<path fill="${color}" fill-rule="evenodd" d="${shape}"/>` : '';
   const body = path(d.svg.body,base);
+  const raisedAccent = d.accent?.part === 'blobs';
+  const accent = path(d.svg.accent || d.svg.seeds, raw ? (raisedAccent ? top : line) : d.colors[3]);
   return `<g transform="translate(.14 .65)">${body}${path(d.svg.body,'#42202b55')}</g>
     <g filter="url(#round)">${body}</g>
-    <g filter="url(#round)">${path(d.svg.blobs,top)}</g>${path(d.svg.lines,line)}${path(d.svg.seeds,raw ? line : d.colors[3])}`;
+    <g filter="url(#round)">${path(d.svg.blobs,top)}${raisedAccent ? accent : ''}</g>
+    ${path(d.svg.lines,line)}${raisedAccent ? '' : accent}`;
 }
 function plate(d) {
   const [x,y,r,b] = d.bbox;
@@ -196,8 +199,8 @@ function plate(d) {
     <svg aria-hidden="true" viewBox="${box}" style="filter:drop-shadow(1px 7px 4px #68314128)">${bead(d)}</svg></div>`;
 }
 function swatches(d, labels=false) {
-  const names = ['Filament','Lines','Raised','Seeds'];
-  return d.colors.map((color,i) => i && !d.svg[['body','lines','blobs','seeds'][i]] ? '' :
+  const names = ['Filament','Lines','Raised',d.accent?.label || 'Seeds'];
+  return d.colors.map((color,i) => i && !d.svg[['body','lines','blobs',d.accent ? 'accent' : 'seeds'][i]] ? '' :
     `<span><i style="background:${color}" title="${names[i]} ${color}"></i>${labels?names[i]:''}</span>`).join('');
 }
 __VIEWER__

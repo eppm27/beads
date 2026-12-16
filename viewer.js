@@ -40,6 +40,7 @@ function renderer(canvas, mesh, model, bead, tag, style) {
   const paint=raw ? ['#f6ecdf','#cfbfae','#fff4e6','#cfbfae'] : bead.colors;
   const colors=[...paint.slice(0,3),paint[3]||paint[1],'#ffa51e','#008999'].map(hex=>
     hex.slice(1).match(/../g).map(v=>parseInt(v,16)));
+  const accentIndex=bead.accent?.part==='blobs' ? 2 : 1;
   const face=model.t-(bead.svg.blobs ? (tag===6 ? .6:.8) : 0);
   const floor=face-(tag===6 ? .4:.6);
   const centre=[0,0,model.t/2];
@@ -87,6 +88,7 @@ function renderer(canvas, mesh, model, bead, tag, style) {
           if(Math.abs(lo-floor)<.002 && hi<=model.t+.01){
             index=bead.svg.seeds && points[i+1]<-1.65 ? 3 : 1;
           } else if(hi>face+.002) index=2;
+          if(!raw && bead.accent && index===accentIndex && points[i+1]<bead.accent.cutoff) index=3;
         }
         const rgb=colors[index];
         const red=rgb[0]*shade+shine,green=rgb[1]*shade+shine,blue=rgb[2]*shade+shine;

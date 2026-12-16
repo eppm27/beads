@@ -366,6 +366,93 @@ TINY.update({
     "paw": tiny_centre(paw, 0, -1.95), "shroom": tiny_centre(shroom, 0, -9.1),
 })
 
+# 10 mm collection. These use the same drawing coordinates as the library
+# designs, with extra space between features for the smaller print.
+def slim_capybara(w):
+    body, _, citrus = library_capybara(w)
+    muzzle = ellipse(5.1, 3.45, 0, -4.27)
+    nose = _eyes(1.01, .7, 1.95, -3.5)
+    smile = _smile(-.93, -5.05, 1.17, w) + _smile(.93, -5.05, 1.17, w)
+    return body, sleepy_eyes(4.25, 3.4, 1.53, w) + nose + smile, citrus + muzzle
+
+
+def slim_frog(w):
+    eyes = sum((arc(x, 5.6, 1.62, 22, 158, w) for x in (-5.6, 5.6)), CrossSection())
+    face = eyes + _pair(.62, 1.32, 1.95) + _smile(0, .45, 3.38, w)
+    return _outline("frog"), face, _eyes(1.74, 1.08, 6.5, -1.32)
+
+
+def slim_cloud(w):
+    body, _, _ = library_cloud(w)
+    face = sleepy_eyes(3.95, 1.8, 1.55, w) + _smile(0, -.4, 1.24, w)
+    return body, face, _eyes(1.86, 1.1, 7.12, -1.53)
+
+
+def slim_berry(w):
+    body, _, crown = berry(w)
+    face = _pair(1, 3.45, .8) + _smile(0, -.03, 1.32, w)
+    seeds = _eyes(.72, 1.02, 4.7, -3.52) + _eyes(.72, 1.02, 2.38, -5.84)
+    seeds += ellipse(.72, 1.02, 0, -8.43)
+    return body, face + seeds, crown
+
+
+def slim_donut(w):
+    # Keep the sprinkles clear of both edges of the scalloped icing.
+    edge = []
+    for a in np.linspace(0, math.tau, 256, endpoint=False):
+        r = 8.05 + .62 * math.sin(8*a)
+        edge.append((r*math.cos(a), r*math.sin(a)))
+    icing = CrossSection([edge]) - circle(3.26)
+    marks = circle(2.17)
+    for i, tilt in enumerate((70, -43, 16, 86, -31, 42, -14, 63)):
+        x, y = _polar(5.73, 11.25 + i*45)
+        dx, dy = _polar(.66, tilt)
+        marks += stroke_path([(x-dx, y-dy), (x+dx, y+dy)], w)
+    return circle(10.2), marks, icing
+
+
+def slim_bao(w):
+    body = ellipse(10.65, 9.28, 0, -1.05) ^ rect(-20, -8.45, 20, 20)
+    body += ellipse(2.45, 1.67, 0, 7.93)
+    folds = stroke_path([(0, 5.8), (0, 2.95)], w)
+    for s in (-1, 1):
+        folds += stroke_path(bezier((s*2.18, 5.38), (s*4.2, 4.57), (s*4.84, 2.27)), w)
+    face = sleepy_eyes(3.48, -.25, 1.31, w) + _smile(0, -2.37, 1.15, w)
+    return body, folds + face, _eyes(1.48, .98, 5.99, -2.73)
+
+
+def slim_ghost(w):
+    body = circle(8.8, 0, 1) + rect(-8.8, -7.3, 8.8, 1)
+    for x in (-5.86, 0, 5.86):
+        body += circle(2.94, x, -7.3)
+    body += ellipse(2.05, 3.35, -8.65, -2.7, -35)
+    body += ellipse(2.08, 3.6, 8.85, -.81, -38)
+    face = _eyes(.92, 1.25, 3.08, 1.98) + _smile(0, .1, 1.14, w)
+    return body, face, _eyes(1.48, .96, 5.4, -.8)
+
+
+def slim_penguin(w):
+    body, _, _ = penguin(w)
+    mask = ellipse(6.68, 7.36, 0, -3.22) + _pair(3.71, 2.63, 3.46)
+    beak = _hull(circle(.58, 0, -.01), _pair(.66, .77, .74))
+    return body, sleepy_eyes(2.94, 4.22, 1.32, w) + beak, mask
+
+
+SLIM = {
+    "capybara": slim_capybara, "frog": slim_frog, "cloud": slim_cloud,
+    "berry": slim_berry, "donut": slim_donut, "bao": slim_bao,
+    "ghost": slim_ghost, "penguin": slim_penguin,
+}
+
+# Fourth paint colour, the surface to paint, and a separating height in mm.
+# Both styles have a clear gap between the selected details and the rest.
+SLIM_ACCENTS = {
+    "capybara": ("Muzzle", "#f3c694", "blobs", 0),
+    "berry": ("Seeds", "#ffebaa", "lines", -1.65),
+    "penguin": ("Beak", "#ffaf35", "lines", 1.58),
+}
+
+
 LIBRARY = ["capybara", "frog", "cloud", "berry", "donut", "bao", "ghost", "penguin"]
 # At tiny size only the shapes you can tell at a glance: the silhouette alone says what it is.
 TINY_KEEP = ["clover", "berry", "donut", "frog", "ghost", "penguin", "daisy", "egg", "rice", "shroom", "cat", "paw",
@@ -464,6 +551,8 @@ def build(key, style, p):
     pocket_r = p.tag_d / 2 + p.clear
     need = pocket_r + p.wall
     fn = TINY[key] if p.tiny else LIBRARY_SHAPES.get(key, DESIGNS[key]["fn"])
+    if not p.tiny and p.tag_d == 10 and p.cord_d == 2:
+        fn = SLIM.get(key, fn)
     k = need / inscribed_r(fn(1.0)[0])
     # Leave a small allowance above 0.8 mm for polygonal arcs.
     for _ in range(3):  # softening can nibble the outline, so re-check the tag still fits
@@ -534,9 +623,12 @@ def main():
     p = ap.parse_args()
 
     gallery, tags = [], list(p.tag_d)
+    slim = not p.tiny and tags[0] == 10 and p.cord_d == 2
     for key in p.only or (TINY_KEEP if p.tiny else LIBRARY):
         meta = DESIGNS[key]
         entry = dict(key=key, title=(TINY_TITLE if p.tiny else {}).get(key, meta["title"]), idea=(TINY_IDEA if p.tiny else {}).get(key, meta["idea"]), colors=(TINY_PAINT if p.tiny else {}).get(key) or PAINT.get(key, meta["colors"]), sizes={})
+        if slim and key == "berry":
+            entry["colors"] = ("#ee485a", "#492332", "#59b952")
         for tag_d in tags:
             p.tag_d = tag_d
             for style in p.styles:
@@ -554,6 +646,15 @@ def main():
                 if "svg" not in entry:  # preview from the first size/style built
                     x0, y0, x1, y1 = outline.bounds()
                     entry["bbox"] = [round(v, 2) for v in (x0, -y1, x1, -y0)]
+                    if slim and key in SLIM_ACCENTS:
+                        label, color, part, cutoff = SLIM_ACCENTS[key]
+                        accent = (lines if part == "lines" else blobs) ^ rect(-30, -30, 30, cutoff)
+                        if part == "lines":
+                            lines = lines - accent
+                        else:
+                            blobs = blobs - accent
+                        entry["accent"] = dict(label=label, part=part, cutoff=cutoff)
+                        entry["colors"] = [*entry["colors"], color]
                     # The seeds share the engraving depth but use a lighter paint.
                     if p.tiny and key == "berry":
                         seeds = lines ^ rect(-20, -20, 20, -1.65)
@@ -562,6 +663,8 @@ def main():
                         name: svg_paths(shape.simplify(0.008))
                         for name, shape in (("body", outline), ("lines", lines), ("blobs", blobs))
                     }
+                    if "accent" in entry:
+                        entry["svg"]["accent"] = svg_paths(accent.simplify(.008))
                     if p.tiny and key == "berry":
                         entry["svg"]["seeds"] = svg_paths(seeds.simplify(0.008))
         if p.tiny and key == "berry":

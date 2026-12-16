@@ -50,17 +50,19 @@ These 14 designs pair rounded outlines with sleepy eyes, rosy cheeks and small p
 
 ## Slim beads for a 10 mm tag
 
+![Eight painted Slim beads shown in the 3D viewer](preview_slim.png)
+
 `stl_slim/pause/` and `stl_slim/glue/`. Eight rounded designs, made as small as a 10 mm tag allows, for a friendship bracelet. The gallery page `bead_gallery.html` shows these.
 
 | Design | Pause version (W × H × T, mm) | Glue-in version (mm) |
 |---|---|---|
 | Sprinkle donut | 12.9 × 12.9 × 7.0 | 13.5 × 13.5 × 6.6 |
 | Sleepy capybara | 14.7 × 17.5 × 7.0 | 15.4 × 18.3 × 6.6 |
-| Shy ghost | 13.7 × 15.8 × 7.0 | 14.4 × 16.5 × 6.6 |
+| Shy ghost | 18.1 × 15.9 × 7.0 | 19.0 × 16.7 × 6.6 |
 | Strawberry | 16.3 × 16.4 × 7.0 | 17.1 × 17.2 × 6.6 |
 | Round penguin | 16.2 × 16.4 × 7.0 | 16.9 × 17.2 × 6.6 |
 | Pond frog | 17.1 × 15.2 × 7.0 | 17.9 × 15.9 × 6.6 |
-| Sleepy bao | 17.3 × 14.8 × 7.0 | 18.2 × 15.4 × 6.6 |
+| Sleepy bao | 16.5 × 13.9 × 7.0 | 17.2 × 14.6 × 6.6 |
 | Sleepy cloud | 19.1 × 14.0 × 7.0 | 20.0 × 14.6 × 6.6 |
 
 - **What changed from the regular library edition:** side walls are 1.2 mm (1.5 mm on the glue-in version, so the rim around the back recess stays strong), the cord hole is 2.0 mm (fits about 1 mm stretch cord or embroidery floss), the edge rounding is 0.8 mm, and the engraved lines are 0.9 mm wide.
